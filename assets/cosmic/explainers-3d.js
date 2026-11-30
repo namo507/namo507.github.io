@@ -15,8 +15,9 @@
  */
 
 import * as THREE from "three";
+import { maybeStartIntro } from "./intro-3d.js";
 
-const KINDS = ["globe", "helix", "lattice", "stack", "rings", "cubes", "wave"];
+const KINDS =["globe", "helix", "lattice", "stack", "rings", "cubes", "wave"];
 
 const state = {
   ready: false,
@@ -360,10 +361,23 @@ function register(el) {
   el.setAttribute("data-scene-mounted", "1");
 }
 
+// While the opening sequence (intro-3d.js) is in flight it owns the GPU. The
+// section scenes draw one frame -- which compiles their shaders, so the lens
+// reveal never stalls on a compile -- then hold until the lens opens.
+function introHolds() {
+  const phase = document.documentElement.getAttribute("data-intro");
+  return phase === "cover" || phase === "running";
+}
+
 function frame(nowMs) {
   state.raf = 0;
   const renderer = state.renderer;
   if (!renderer || state.contextLost || document.hidden) return;
+  if (state.renderedFrames > 0 && introHolds()) {
+    state.lastFrame = 0;
+    state.raf = requestAnimationFrame(frame);
+    return;
+  }
 
   const delta = state.lastFrame ? Math.min((nowMs - state.lastFrame) / 1000, 0.1) : 0;
   state.lastFrame = nowMs;
@@ -488,5 +502,16 @@ const Explainers3D = {
 };
 
 window.Explainers3D = Explainers3D;
+
+// First visits open on the flight. Its lens opens on this module's hero
+// globe, so start the scene clock where the flight's copy of the globe stands
+// and the dots carry straight on.
+maybeStartIntro({
+  handoff(t) {
+    state.time = t;
+    state.lastFrame = 0;
+    requestFrame();
+  },
+});
 
 export default Explainers3D;

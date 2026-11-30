@@ -3,7 +3,7 @@
  * visual_audit.mjs proves pages render and meet contrast; this proves the
  * controls actually do something -- nav links scroll to their section, filters
  * narrow the grid, overlays open and give focus back, the theme survives a
- * reload, the assistant answers.
+ * reload, the assistant answers, the opening sequence plays and skips.
  *
  * Runs against SITE_BASE_URL, defaulting to production. Not wired into the
  * deploy gate: it drives animation and smooth scrolling, so it is inherently
@@ -175,6 +175,40 @@ async function mobile() {
   await page.close();
 }
 
+/* The opening sequence (intro-3d.js). Automated browsers never get it unless
+ * they ask with ?intro=1, so the passes above see the page as a returning
+ * visitor does. This one asks, then checks the flight runs over an inert
+ * page, skips on Escape and hands back a live hero -- and that reduced motion
+ * never sees it at all. */
+async function intro() {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, colorScheme: "dark" });
+  page.on("pageerror", e => errors.push(`intro pageerror: ${e.message.slice(0, 90)}`));
+  page.on("console", m => { if (m.type() === "error") errors.push(`intro console: ${m.text().slice(0, 90)}`); });
+  await page.goto(`${BASE}/`, { waitUntil: "domcontentloaded", timeout: 60000 });
+  ok("no intro for an automated visit", await page.evaluate(() =>
+    !document.getElementById("intro") && !document.documentElement.hasAttribute("data-intro")));
+  await page.goto(`${BASE}/?intro=1`, { waitUntil: "domcontentloaded", timeout: 60000 });
+  ok("?intro=1 plays the opening sequence",
+    await settle(page, () => document.documentElement.getAttribute("data-intro") === "running", null, 8000));
+  ok("page is inert under the intro", await page.evaluate(() => document.getElementById("app").inert === true));
+  await page.waitForTimeout(700);
+  await page.keyboard.press("Escape");
+  ok("Escape skips to the reveal", await settle(page, () => !document.getElementById("intro"), null, 4000));
+  ok("page is interactive after the intro", await page.evaluate(() => document.getElementById("app").inert === false));
+  ok("intro drops ?intro from the URL", await page.evaluate(() => !/intro=/.test(location.search)));
+  ok("hero headline rises after the intro", await settle(page, () => {
+    const word = document.querySelector(".hero__title .rv > span");
+    return !!word && new DOMMatrix(getComputedStyle(word).transform).m42 < 0.5;
+  }, null, 4000));
+  await page.close();
+
+  const calm = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+  await calm.goto(`${BASE}/?intro=1`, { waitUntil: "domcontentloaded", timeout: 60000 });
+  ok("reduced motion never plays the intro", await calm.evaluate(() =>
+    !document.getElementById("intro") && !document.documentElement.hasAttribute("data-intro")));
+  await calm.close();
+}
+
 async function classicPages() {
   const routes = ["/cv/", "/publications/", "/portfolio/", "/github/", "/talks/",
     "/teaching/", "/tags/", "/about/", "/cv-json/", "/sitemap/", "/terms/"];
@@ -200,6 +234,7 @@ async function classicPages() {
 try {
   await homepage();
   await mobile();
+  await intro();
   await classicPages();
 } finally {
   await browser.close();

@@ -92,6 +92,7 @@ choice carries across the whole site.
 | `assets/cosmic/app.jsx` | The React app. Compiled with pinned esbuild and bundled with React into the committed `app.min.js`. Run `npm ci && npm run build:cosmic` after editing. |
 | `assets/cosmic/styles.css` | Design tokens and every component class. `scripts/site_doctor` parses this file directly, so its token names and tile selectors are mirrored in `scripts/site_doctor/config.py`. |
 | `assets/cosmic/explainers-3d.js` | Per-section Three.js scenes, mounted onto `[data-scene]` elements. One WebGL context renders every scene through scissored viewports, so adding sections does not add contexts. |
+| `assets/cosmic/intro-3d.js` | The first-visit opening sequence, bundled into `explainers-3d.min.js` so the page carries one copy of Three.js. |
 | `assets/cosmic/data.js` | Hand-authored site content (`window.SITE`). Cards show a one-line `hook`; the full text opens in an overlay. `findings`, `projects[].featured` and `projects[].themes` drive the hero findings strip, the six featured project tiles and the project-index filters. |
 | `assets/cosmic/portfolio-sync.generated.js` | Machine-managed overlay from the weekly ESD sync. |
 | `assets/cosmic/linkedin.generated.js` | Machine-managed LinkedIn snapshot. The homepage only takes the validated profile URL from it; the snapshot itself renders on the classic pages. |
@@ -111,6 +112,31 @@ marquee, the experience gutter leads with each role's start year, and wide
 screens get a chapter rail with scroll progress. All motion is transform,
 opacity or filter only and is switched off under `prefers-reduced-motion`.
 The light theme is warm paper; both themes share the indigo interactive accent.
+
+#### Opening sequence
+
+A first visit opens on a five-second flight: an original, code-modelled ship
+glides in over a starfield, jumps to warp, and drops out beside a dotted
+globe. That globe is the hero globe, built with the same geometry, materials
+and projection and placed where the hero draws it, so when a lens opens from
+its centre the dots carry straight on into the page while the headline, nav
+and metrics play their entrance. On phones, where the hero globe sits below the
+fold, the lens opens from the centre instead.
+
+- **When it plays:** once per visitor every seven days. Never with reduced
+  motion, data saver, 2G, low-memory devices, bots or automated browsers, deep
+  links, or a tab opened in the background. `?intro=1` forces it (the footer's
+  "Replay intro" link) and `?intro=0` turns it off.
+- **Skipping:** any key, click, tap, scroll or swipe jumps to the reveal.
+- **Failure path:** the gate in `index.html` paints the overlay with the first
+  frame and preloads the bundle. If the scene is not running within 2.6 s, or
+  WebGL fails, the overlay fades and the page is simply there.
+- **Cost:** the scene compiles its shaders before the clock starts, caps its
+  drawing buffer near 2.6 MP, steps quality down once on a slow device, and
+  frees every GPU resource and its context when it ends. The section scenes
+  hold while it flies. `data-intro` on `<html>` (`cover`, `running`, `leaving`,
+  `landed`) drives the hand-off styles, and `window.PORTFOLIO_INTRO.revealed`
+  resolves as the page shows.
 
 Both generated files are optional at runtime: the loader resolves on error and
 the app renders from `window.SITE` alone, so a failed or stale sync degrades to

@@ -306,7 +306,11 @@ class Portfolio extends React.Component {
     document.addEventListener("click", this.onDocClick);
 
     this.startTyper();
-    this.countUp();
+    // A first visit opens on the flight (intro-3d.js): riffle the flaps as
+    // its lens opens rather than unseen beneath it.
+    const intro = window.PORTFOLIO_INTRO;
+    if (intro && intro.playing && intro.revealed) intro.revealed.then(() => { if (!this.dead) this.countUp(); });
+    else this.countUp();
     this.mountScenes(0);
     this.timers.push(setTimeout(this.measureNav, 60));
     this.timers.push(setTimeout(this.sweepReveals, 900));
@@ -1444,6 +1448,7 @@ class Portfolio extends React.Component {
               <span>© 2026 {P.name}</span>
               <span className="site-foot__links">
                 <a href="/terms/">Terms &amp; Privacy</a>
+                <a className="site-foot__replay" href="/?intro=1">Replay intro</a>
                 <a href={P.siteUrl} target="_blank" rel="noopener">Live site</a>
                 <a href="https://github.com/namo507/namo507.github.io" target="_blank" rel="noopener">Source ↗</a>
               </span>
