@@ -892,6 +892,17 @@
   grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
 }
 
+// Archive snapshots (publications, talks, teaching) hold three figures:
+// three across, or one per row on phones. The shared two-column step below
+// $large left the third card alone on its row.
+.hero-metrics.archive-metrics {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  @include breakpoint(max-width $small) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .metric-card {
   display: flex;
   flex-direction: column;

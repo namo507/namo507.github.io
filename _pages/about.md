@@ -181,7 +181,7 @@ redirect_from:
   <article class="page__panel workflow-panel">
     <p class="page__eyebrow">Work + Education Snapshot</p>
     <h2>A compact pipeline from technical foundations to research systems delivery.</h2>
-    <p class="workflow-panel__lead">This view compresses the education and work journey into a readable sequence so the homepage feels directional instead of list-driven.</p>
+    <p class="workflow-panel__lead">From civil engineering at BITS Pilani to survey data science at Maryland and research data systems at the Institute for Mind and Brain.</p>
 
     <div class="workflow-pipeline">
       <article class="workflow-stage" style="--workflow-accent: #8fb6ff;" data-reveal>
@@ -280,7 +280,7 @@ redirect_from:
   <p class="page__eyebrow">GitHub Spotlight</p>
   <div class="page__panel page__panel--highlight page__panel--compact">
     <h2>Starred repositories that best represent current work.</h2>
-    <p>The GitHub showcase now refreshes from the GitHub API automatically and highlights the repositories that map most directly to active research, portfolio work, and reproducible code artifacts.</p>
+    <p>Repositories that map most directly to active research, portfolio work and reproducible code, refreshed from GitHub every six hours.</p>
     <div class="page__actions">
       <a class="button-link button-link--primary" href="{{ '/github/' | relative_url }}">Open GitHub showcase</a>
       <a class="button-link" href="{{ site.data.github.overview.repositories_url }}" target="_blank" rel="noopener">All repositories</a>

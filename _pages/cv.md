@@ -98,8 +98,8 @@ redirect_from:
   <section class="cv-section-block" id="skills" data-reveal>
     <div class="cv-section-heading">
       <p class="page__eyebrow">Technical Skills</p>
-      <h2>Research and machine-learning capabilities now carry the strongest visual priority.</h2>
-      <p>The layout now foregrounds survey methodology, statistical research design, and applied machine learning, while keeping delivery and platform skills in a supporting role.</p>
+      <h2>Survey methodology, research design and applied machine learning.</h2>
+      <p>Engineering, delivery and platform skills support that core.</p>
     </div>
 
     <div class="cv-skill-grid">
