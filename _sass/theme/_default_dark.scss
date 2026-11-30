@@ -3,18 +3,18 @@
    ========================================================================== */
 
 /* Color codes used for the theme */
-$gray                       : #8fa0b8;
-$dark-gray                  : #111a2b;
-$darker-gray                : #09101d;
-$light-gray                 : #b4c0d4;
+$gray                       : #a4a39b;
+$dark-gray                  : #14161f;
+$darker-gray                : #0b0c11;
+$light-gray                 : #bdbcb4;
 
-$background                 : #09101d;
-$background-light           : #10192c;
-$background-lighter         : #18253b;
-$text                       : #e9f1ff;
-$link                       : #79dcc5;
-$link-dark                  : #9fe9d7;
-$link-light                 : #7ea8ff;
+$background                 : #0b0c11;
+$background-light           : #10121a;
+$background-lighter         : #1a1c27;
+$text                       : #f2f1ec;
+$link                       : #8b93ff;
+$link-dark                  : #b3b8ff;
+$link-light                 : #a9a2ff;
 
 /* Color codes used for the site */
 $danger-color               : #ee5f5b;
@@ -37,14 +37,14 @@ $sidebar-screen-min-width   : 1024px;
 html[data-theme="dark"] {
     --global-base-color                 : #{$background-lighter};
     --global-bg-color                   : #{$background};
-    --global-surface-color              : #0d1525;
-    --global-footer-bg-color            : rgba(10, 17, 31, 0.8);
-    --global-card-bg-color              : rgba(17, 26, 43, 0.72);
-    --global-card-bg-strong             : #10192c;
-    --global-backdrop-color             : rgba(9, 16, 29, 0.72);
-    --global-border-color               : rgba(180, 192, 212, 0.18);
-    --global-dark-border-color          : rgba(180, 192, 212, 0.28);
-    --global-code-background-color      : #0f1728;
+    --global-surface-color              : #0e0f15;
+    --global-footer-bg-color            : rgba(11, 12, 17, 0.82);
+    --global-card-bg-color              : rgba(22, 24, 33, 0.72);
+    --global-card-bg-strong             : #12141c;
+    --global-backdrop-color             : rgba(11, 12, 17, 0.72);
+    --global-border-color               : rgba(255, 255, 255, 0.1);
+    --global-dark-border-color          : rgba(255, 255, 255, 0.2);
+    --global-code-background-color      : #12141c;
     --global-code-text-color            : #{$text};
     --global-fig-caption-color          : #{$light-gray};
     --global-link-color                 : #{$link};
@@ -57,10 +57,10 @@ html[data-theme="dark"] {
     --global-muted-color                : #{$light-gray};
     --global-thead-color                : #{$background-lighter};
     --global-accent-color               : #{$link};
-    --global-accent-ink                 : #06131d;
-    --global-accent-color-rgb           : 121, 220, 197;
-    --global-accent-strong-color        : #3fbba0;
-    --global-highlight-color            : #7ea8ff;
+    --global-accent-ink                 : #0b0c11;
+    --global-accent-color-rgb           : 139, 147, 255;
+    --global-accent-strong-color        : #6c74f0;
+    --global-highlight-color            : #ff8566;
     --global-shadow-color               : rgba(0, 0, 0, 0.32);
-    --global-bg-grid-color              : rgba(143, 160, 184, 0.08);
+    --global-bg-grid-color              : rgba(255, 255, 255, 0.05);
 }

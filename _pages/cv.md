@@ -64,7 +64,7 @@ redirect_from:
     <div class="cv-section-heading">
       <p class="page__eyebrow">Impact</p>
       <h2>Evidence-led work across public health, data infrastructure, and applied machine learning.</h2>
-      <p>The CV now opens with the measurable outcomes that make the strongest case for the underlying work, instead of forcing everything into a single linear document flow.</p>
+      <p>Measured outcomes first; the full record follows.</p>
     </div>
 
     <div class="result-grid">
@@ -307,7 +307,7 @@ redirect_from:
     <div>
       <p class="page__eyebrow">Download</p>
       <h2>Prefer the printable version?</h2>
-      <p>Use the PDF generated from the attached TeX resume for applications, formal submissions, and offline sharing.</p>
+      <p>A PDF of this CV, ready to print or attach.</p>
     </div>
     <div class="page__actions">
       <a class="button-link button-link--primary" href="{{ site.data.cv_site.profile.pdf_url | relative_url }}" target="_blank" rel="noopener">Open PDF</a>

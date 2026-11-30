@@ -28,7 +28,7 @@
       {% if site.author.github %}
         <li><a href="https://github.com/{{ site.author.github }}"><i class="fab fa-github" aria-hidden="true"></i> GitHub</a></li>
       {% endif %}
-      {% if site.atom_feed.hide != true %}
+      {% if site.atom_feed.hide != true and site.posts.size > 0 %}
         <li><a href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ base_path }}/feed.xml{% endif %}"><i class="fa fa-rss-square" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].feed_label | default: "Feed" }}</a></li>
       {% endif %}
     </ul>

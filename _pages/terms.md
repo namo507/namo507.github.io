@@ -1,39 +1,40 @@
 ---
 permalink: /terms/
-title: "Terms and Privacy Policy"
-modified: 2016-06-06
+title: "Terms and Privacy"
+modified: 2026-11-30
 ---
 
 {% include base_path %}
-{% include toc %}
 
-## Privacy Policy
+## Privacy
 
-The privacy of my visitors is extremely important. This Privacy Policy outlines the types of personal information that is received and collected and how it is used.
+This is a static personal site. It has no accounts, comments, ads, analytics or tracking cookies, and it never asks for personal information.
 
-First and foremost, I will never share your email address or any other personal information to anyone without your direct consent.
+### What your browser keeps
 
-### Log Files
+Two preferences live in your browser's local storage and never leave your device:
 
-Like many other websites, this site uses log files to help learn about when, from where, and how often traffic flows to this site. The information in these log files include:
+* `theme`: the light or dark theme you picked.
+* `intro-seen`: when you last saw the opening animation, so it plays at most once a week.
 
-* Internet Protocol addresses (IP)
-* Types of browser
-* Internet Service Provider (ISP)
-* Date and time stamp
-* Referring and exit pages
-* Number of clicks
+Clearing this site's data in your browser removes both.
 
-All of this information is not linked to anything that is personally identifiable.
+### Hosting
 
-### Cookies and Web Beacons
+The site is served by GitHub Pages at [namo507.github.io](https://namo507.github.io), with a mirror on Cloudflare at [portfolio.namit507.workers.dev](https://portfolio.namit507.workers.dev). Like any host, they may log technical details of each request, such as IP address, browser and time, under their own policies: the [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) and the [Cloudflare Privacy Policy](https://www.cloudflare.com/privacypolicy/). I don't receive or use those logs.
 
-When you visit this site "convenience" cookies are stored on your computer when you submit a comment to help you log in faster to [Disqus](https://disqus.com) the next time you leave a comment.
+### Third-party resources
 
-Third-party advertisers may also place and read cookies on your browser and/or use web beacons to collect information. This site has no access or control over these cookies. You should review the respective privacy policies on any and all third-party ad servers for more information regarding their practices and how to opt-out.
+Pages load fonts from Google Fonts and a few libraries from the public CDNs cdnjs and jsDelivr, and the talk map draws its tiles from Esri. As with any web request, those providers see your IP address. Links to other sites, such as GitHub, LinkedIn, Google Scholar, ORCID, YouTube and publishers, are covered by those sites' own policies.
 
-If you wish to disable cookies, you may do so through your web browser options. Instructions for doing so can be found on the specific web browsers' websites.
+### The assistant
 
-#### Google Analytics
+The question box on the home page answers from content built into the page. What you type stays in your browser.
 
-Google Analytics is a web analytics tool I use to help understand how visitors engage with this website. It reports website trends using cookies and web beacons without identifying individual visitors. You can read [Google Analytics Privacy Policy](https://www.google.com/analytics/learn/privacy.html).
+## Terms of use
+
+Text, images and documents on this site are © Namit Shrivastava unless noted otherwise; please ask before reusing them. The site's source code is on [GitHub](https://github.com/namo507/namo507.github.io) under the license in that repository. Everything here is provided as is and may change without notice.
+
+## Contact
+
+Questions about this page: [email me](mailto:{{ site.author.email }}).

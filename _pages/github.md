@@ -8,7 +8,7 @@ author_profile: true
 <section class="page__panel page__panel--highlight page__panel--compact" data-reveal>
   <p class="page__eyebrow">Code Portfolio</p>
   <h2>Public repositories, linked project mappings, and prompt-ready code showcases.</h2>
-  <p>The GitHub profile spans research code, workflow automation, and production-minded prototypes. The showcase data now refreshes from the GitHub API on a schedule, while curated repository mappings connect code back to portfolio work and GitHub Copilot prompts.</p>
+  <p>Research code, workflow automation and working prototypes. Featured repositories link back to the project or prompt they belong to.</p>
   <div class="page__actions">
     <a class="button-link button-link--primary" href="{{ site.data.github.overview.profile_url }}" target="_blank" rel="noopener">Open GitHub profile</a>
     <a class="button-link" href="{{ site.data.github.overview.repositories_url }}" target="_blank" rel="noopener">All repositories</a>
@@ -32,8 +32,8 @@ author_profile: true
 <section class="page__section" data-reveal>
   <div class="page__panel page__panel--compact">
     <p class="page__eyebrow">Sync Status</p>
-    <h2>Repository counts and recent activity refresh automatically from GitHub.</h2>
-    <p>Top-level stats, language mix, featured cards, and the recently updated repository list sync from the GitHub API on each push to this site repository and on an hourly scheduled workflow. Featured cards follow your pinned repositories when available, then fall back to repos tagged <strong>featured</strong> or <strong>showcase</strong>. Repository mappings remain curated so project links stay intentional.</p>
+    <h2>Counts and recent activity update from GitHub automatically.</h2>
+    <p>Stats, language mix and the recently updated repositories refresh from the GitHub API every six hours. Featured cards follow the repositories pinned on the profile, then any tagged <strong>featured</strong> or <strong>showcase</strong>.</p>
     <p><strong>Last refresh:</strong> {{ site.data.github.generated_at | date: "%B %-d, %Y at %H:%M UTC" }}</p>
   </div>
 </section>

@@ -3,17 +3,17 @@
    ========================================================================== */
 
 /* Color codes used for the theme */
-$gray                       : #60708a;
-$dark-gray                  : #243145;
-$darker-gray                : #16202f;
+$gray                       : #6b665d;
+$dark-gray                  : #17150f;
+$darker-gray                : #100f0b;
 // .page__footer is frosted glass -- rgba(255,255,255,.78) over backdrop-filter --
 // so its effective contrast depends on whatever sits behind it. On /portfolio/ at
 // 390px that composites to mint #c9e0dc, where #636e87 fell to 3.69:1 against the
 // 4.5 needed for 12px footer text. #555f78 clears 4.5 on every composite this
 // token lands on (worst case 4.61 on the mint) and stays far lighter than body
 // text at #243145, so the hierarchy is unchanged.
-$light-gray                 : #555f78;
-$lighter-gray               : #dde4ef;
+$light-gray                 : #57524a;
+$lighter-gray               : #d6d2c9;
 
 /* Color codes used for the site */
 $danger-color               : #ee5f5b;
@@ -35,31 +35,31 @@ $sidebar-screen-min-width   : 1024px;
 /* Default light theme for the site */
 :root {
     --global-base-color                 : #{$dark-gray};
-    --global-bg-color                   : #f4f7fb;
-    --global-surface-color              : #edf2f8;
-    --global-footer-bg-color            : rgba(255, 255, 255, 0.78);
-    --global-card-bg-color              : rgba(255, 255, 255, 0.76);
-    --global-card-bg-strong             : #ffffff;
-    --global-backdrop-color             : rgba(255, 255, 255, 0.7);
+    --global-bg-color                   : #f3efe6;
+    --global-surface-color              : #ebe5d8;
+    --global-footer-bg-color            : rgba(246, 242, 234, 0.84);
+    --global-card-bg-color              : rgba(255, 252, 245, 0.72);
+    --global-card-bg-strong             : #fbf8f1;
+    --global-backdrop-color             : rgba(243, 239, 230, 0.74);
     --global-border-color               : #{$lighter-gray};
-    --global-dark-border-color          : #c8d3e2;
-    --global-code-background-color      : #f8fafc;
+    --global-dark-border-color          : #bab6ae;
+    --global-code-background-color      : #ece6da;
     --global-code-text-color            : #{$darker-gray};
     --global-fig-caption-color          : #{$light-gray};
-    --global-link-color                 : #08745f;
-    --global-link-color-hover           : #065b4b;
-    --global-link-color-visited         : #286b7c;
+    --global-link-color                 : #3a40c2;
+    --global-link-color-hover           : #2a2f9e;
+    --global-link-color-visited         : #4a3fb5;
     --global-masthead-link-color        : #{$dark-gray};
-    --global-masthead-link-color-hover  : #08745f;
+    --global-masthead-link-color-hover  : #3a40c2;
     --global-text-color                 : #{$dark-gray};
     --global-text-color-light           : #{$light-gray};
     --global-muted-color                : #{$light-gray};
-    --global-thead-color                : #{$lighter-gray};
-    --global-accent-color               : #08745f;
+    --global-thead-color                : #e6dfd1;
+    --global-accent-color               : #3a40c2;
     --global-accent-ink                 : #ffffff;
-    --global-accent-color-rgb           : 14, 159, 132;
-    --global-accent-strong-color        : #076b59;
-    --global-highlight-color            : #375aac;
-    --global-shadow-color               : rgba(16, 24, 40, 0.08);
-    --global-bg-grid-color              : rgba(96, 112, 138, 0.12);
+    --global-accent-color-rgb           : 58, 64, 194;
+    --global-accent-strong-color        : #2a2f9e;
+    --global-highlight-color            : #b0261d;
+    --global-shadow-color               : rgba(23, 21, 15, 0.08);
+    --global-bg-grid-color              : rgba(23, 21, 15, 0.06);
 }

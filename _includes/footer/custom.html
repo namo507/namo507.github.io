@@ -1,19 +1,24 @@
 <!-- start custom footer snippets -->
 
 <nav class="page__footer-meta" aria-label="Site information">
-  <a href="/sitemap/">Sitemap</a>
-  <a href="/terms/">Terms &amp; Privacy</a>
+  <a href="{{ '/sitemap/' | relative_url }}">Sitemap</a>
+  <a href="{{ '/terms/' | relative_url }}">Terms &amp; Privacy</a>
 </nav>
 
-<!-- Support for MatJax -->
-<script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+{% comment %}
+  MathJax and Mermaid are opt-in per page (`math: true` / `mermaid: true` in
+  front matter). Loading both on every page cost roughly 1 MB of third-party
+  JavaScript on pages that never render an equation or a diagram.
+{% endcomment %}
+{% if page.math %}
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" id="MathJax-script"></script>
-
-<!-- Support for Mermaid -->
+{% endif %}
+{% if page.mermaid %}
 <script type="module">
     import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-    mermaid.initialize({startOnLoad:true, theme:'default'});
-    await mermaid.run({querySelector:'code.language-mermaid'});
+    mermaid.initialize({ startOnLoad: false, theme: document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'default' });
+    await mermaid.run({ querySelector: 'code.language-mermaid' });
 </script>
+{% endif %}
 
 <!-- end custom footer snippets -->

@@ -225,8 +225,8 @@
 }
 
 .portfolio-visual {
-  --portfolio-accent-local: #69d7c3;
-  --portfolio-secondary-local: #8fb6ff;
+  --portfolio-accent-local: #8b93ff;
+  --portfolio-secondary-local: #7ca6ff;
   position: relative;
   min-height: 13.5rem;
   margin-bottom: 1rem;
@@ -260,7 +260,7 @@
 .portfolio-visual[data-accent*="deep-learning"],
 .portfolio-visual[data-accent*="classification"],
 .portfolio-visual[data-accent*="nlp"] {
-  --portfolio-accent-local: #69d7c3;
+  --portfolio-accent-local: #8b93ff;
   --portfolio-secondary-local: #7ca6ff;
 }
 
@@ -268,14 +268,14 @@
 .portfolio-visual[data-accent*="structural-analysis"],
 .portfolio-visual[data-accent*="web-development"] {
   --portfolio-accent-local: #f1b76a;
-  --portfolio-secondary-local: #ff8b79;
+  --portfolio-secondary-local: #ff8566;
 }
 
 .portfolio-visual[data-accent*="sports-analytics"],
 .portfolio-visual[data-accent*="statistics"],
 .portfolio-visual[data-accent*="time-series"] {
   --portfolio-accent-local: #7ca6ff;
-  --portfolio-secondary-local: #69d7c3;
+  --portfolio-secondary-local: #8b93ff;
 }
 
 .portfolio-visual__grid,
@@ -647,7 +647,7 @@
 .hero-visual__pulse--two {
   bottom: 4.8rem;
   left: 56%;
-  background: #69d7c3;
+  background: #8b93ff;
   box-shadow: 0 0 0 0.45rem rgba(105, 215, 195, 0.18);
   animation: hero-pulse 3.8s ease-in-out infinite 0.55s;
 }
@@ -729,11 +729,11 @@
 }
 
 .hero-lane--collect::before {
-  background: #69d7c3;
+  background: #8b93ff;
 }
 
 .hero-lane--model::before {
-  background: #8fb6ff;
+  background: #7ca6ff;
 }
 
 .hero-lane--govern::before {
@@ -1602,9 +1602,11 @@
 
 .cv-hero__signal {
   padding: 1rem 1.05rem;
-  border: 1px solid rgba(var(--global-accent-color-rgb), 0.18);
+  border: 1px solid rgba(var(--global-accent-color-rgb), 0.22);
   border-radius: 1.15rem;
-  background: rgba(5, 12, 22, 0.34);
+  // A tint of the theme accent: the old fixed rgba(5, 12, 22, .34) read as a
+  // flat grey slab on the light theme.
+  background: rgba(var(--global-accent-color-rgb), 0.08);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
 
   strong {
@@ -1637,7 +1639,9 @@
   padding: 1rem;
   border: 1px solid var(--global-border-color);
   border-radius: 1.15rem;
-  background: rgba(7, 13, 23, 0.86);
+  // Theme backdrop, not a fixed navy: the links use the theme's text colour,
+  // which on the light theme was near-black on near-black.
+  background: var(--global-backdrop-color);
   box-shadow: 0 16px 35px var(--global-shadow-color);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
@@ -1733,7 +1737,7 @@
 }
 
 .cv-skill-card[data-theme="ml"] {
-  --cv-skill-accent: #69d7c3;
+  --cv-skill-accent: #8b93ff;
   border-color: rgba(105, 215, 195, 0.28);
   background: linear-gradient(180deg, rgba(105, 215, 195, 0.16), transparent 42%), var(--global-card-bg-color);
 }
@@ -1957,8 +1961,8 @@ html:not([data-theme="dark"]) {
 }
 
 .github-repo-card {
-  --github-accent: #69d7c3;
-  --github-secondary: #8aa9ff;
+  --github-accent: #8b93ff;
+  --github-secondary: #7ca6ff;
   position: relative;
   overflow: hidden;
   border: 1px solid var(--global-border-color);
@@ -1969,27 +1973,27 @@ html:not([data-theme="dark"]) {
 
 .github-repo-card[data-theme="research"] {
   --github-accent: #7ca6ff;
-  --github-secondary: #69d7c3;
+  --github-secondary: #8b93ff;
 }
 
 .github-repo-card[data-theme="automation"] {
-  --github-accent: #69d7c3;
+  --github-accent: #8b93ff;
   --github-secondary: #f1b76a;
 }
 
 .github-repo-card[data-theme="security"] {
-  --github-accent: #ff8b79;
+  --github-accent: #ff8566;
   --github-secondary: #f1b76a;
 }
 
 .github-repo-card[data-theme="portfolio"] {
-  --github-accent: #8aa9ff;
-  --github-secondary: #69d7c3;
+  --github-accent: #7ca6ff;
+  --github-secondary: #8b93ff;
 }
 
 .github-repo-card[data-theme="document"] {
   --github-accent: #c9a7ff;
-  --github-secondary: #69d7c3;
+  --github-secondary: #8b93ff;
 }
 
 .github-repo-card__visual {

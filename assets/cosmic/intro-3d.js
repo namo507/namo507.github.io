@@ -703,17 +703,23 @@ function run(overlay, api, hooks) {
     api.reveal();
   }
 
-  function skip() {
-    if (done || exitAt !== null || !t0) return;
-    const t = (performance.now() - t0) / 1000;
-    if (t >= SKIP_GRACE) beginExit(t);
+  // Scroll and swipe inside the first instant are ignored (momentum carried
+  // over from the previous page). A key or a click is deliberate: if it lands
+  // before the first frame or inside that instant it is queued, not dropped.
+  let pendingSkip = false;
+  function skip(e) {
+    if (done || exitAt !== null) return;
+    const deliberate = !e || e.type === "keydown" || e.type === "pointerdown";
+    const t = t0 ? (performance.now() - t0) / 1000 : 0;
+    if (t0 && t >= SKIP_GRACE) beginExit(t);
+    else if (deliberate) pendingSkip = true;
   }
 
   function onKey(e) {
     if (exitAt !== null || e.key === "Tab" || e.metaKey || e.ctrlKey || e.altKey || /^(Shift|Control|Alt|Meta)$/.test(e.key)) return;
     e.preventDefault();
     e.stopPropagation();
-    skip();
+    skip(e);
   }
   function onPointerMove(e) {
     pointer.tx = (e.clientX / window.innerWidth) * 2 - 1;
@@ -766,7 +772,7 @@ function run(overlay, api, hooks) {
     last = now;
     frameNo += 1;
 
-    if (exitAt === null && t >= AUTO_EXIT) beginExit(t);
+    if (exitAt === null && (t >= AUTO_EXIT || (pendingSkip && t >= SKIP_GRACE))) beginExit(t);
     const exitP = exitAt === null ? 0 : clamp01((t - exitAt) / EXIT);
 
     // Speed: a slow drift, an ease into warp, then a long exponential settle.

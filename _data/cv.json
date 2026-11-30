@@ -16,12 +16,12 @@
       {
         "network": "Google Scholar",
         "username": "Namit Shrivastava",
-        "url": "https://scholar.google.com/citations?user=your_id"
+        "url": "https://scholar.google.com/citations?user=7bvTB-sAAAAJ"
       },
       {
         "network": "ORCID",
-        "username": "",
-        "url": ""
+        "username": "0009-0005-7920-8350",
+        "url": "https://orcid.org/0009-0005-7920-8350"
       },
       {
         "network": "GitHub",
@@ -217,20 +217,34 @@
   "references": [],
   "publications": [
     {
-      "name": "Causal Inference Methods in Educational Research",
-      "publisher": "Journal of Educational Measurement",
-      "releaseDate": "2024",
-      "website": "",
-      "summary": "A comprehensive review of causal inference methods applicable to educational data, including propensity score methods, instrumental variables, and regression discontinuity designs."
+      "name": "Achieving Sustainability in Supply Chain during Disruption Times: Role of Industry 4.0",
+      "publisher": "Advances in Data-Driven Computing and Intelligent Systems (Springer)",
+      "releaseDate": "2024-02-01",
+      "website": "https://www.springerprofessional.de/en/achieving-sustainability-in-supply-chain-during-disruption-times/26762004",
+      "summary": "Designed and executed a qualitative survey study with 200+ automotive supply chain experts, employing fuzzy-set AHP and ISM-MICMAC analysis to rank Industry 4.0 technologies and green supply chain practices."
+    },
+    {
+      "name": "Analyzing Public Perceptions and Sentiment of Electric Vehicles in the Era of Sustainable Transformation",
+      "publisher": "80th Annual Conference of the American Association for Public Opinion Research (AAPOR)",
+      "releaseDate": "2025-05-16",
+      "website": "https://aapor.confex.com/aapor/2025/meetingapp.cgi/Paper/3714",
+      "summary": "Engineered a multi-source sentiment analysis pipeline processing 1.1M+ social media posts from Reddit and NYT, achieving 91.6% classification accuracy using DistilBERT and comparing 10 LLM variants for sentiment bias."
     }
   ],
   "presentations": [
     {
-      "name": "Advances in Causal Inference for Educational Research",
-      "event": "American Educational Research Association (AERA) Annual Meeting",
-      "date": "2024-04",
-      "location": "Philadelphia, PA, USA",
-      "description": "Presented novel methods for causal inference in educational settings with complex data structures."
+      "name": "Analyzing Public Perceptions and Sentiment of Electric Vehicles in the Era of Sustainable Transformation",
+      "event": "80th Annual AAPOR Conference",
+      "date": "2025-05-16",
+      "location": "St. Louis, MO, USA",
+      "description": "Presented transformer-based EV sentiment research at AAPOR, covering a 1.1M+ post pipeline, 91.6% DistilBERT accuracy, and measurable LLM sentiment bias."
+    },
+    {
+      "name": "U.S. International Development and Foreign Aid Post-2025",
+      "event": "OneAID Community · UMD International Education Policy",
+      "date": "2026-05-30",
+      "location": "College Park, MD, USA",
+      "description": "Produced the episode's audio with ElevenLabs generative AI, from transcribing the interviews to the narrated voiceover, and co-authored the OneAID guest blog it accompanies."
     }
   ],
   "teaching": [

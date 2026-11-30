@@ -15,11 +15,12 @@ $indent-var                 : 1.3em;
 
 /* System typefaces */
 $serif                      : "Instrument Serif", Georgia, Times, serif;
-$sans-serif                 : "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-$monospace                  : "IBM Plex Mono", Monaco, Consolas, "Lucida Console", monospace;
+$sans-serif                 : "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+$display                    : "Bricolage Grotesque", "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+$monospace                  : "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
 
 /* Sans serif typefaces */
-$sans-serif-narrow          : $sans-serif;
+$sans-serif-narrow          : $display; // titles and names set like the homepage's display type
 $helvetica                  : Helvetica, "Helvetica Neue", Arial, sans-serif;
 
 /* Serif typefaces */
@@ -40,7 +41,7 @@ $type-size-7                : 0.6875em; // ~11px
 $type-size-8                : 0.625em;  // ~10px
 
 $global-font-family         : $sans-serif;
-$header-font-family         : $sans-serif;
+$header-font-family         : $display;
 $caption-font-family        : $serif;
 
 /* ==========================================================================

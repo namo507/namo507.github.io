@@ -9,7 +9,6 @@ const vendors = [
   "node_modules/jquery/dist/jquery.min.js",
   "node_modules/fitvids/dist/fitvids.min.js",
   "node_modules/jquery-smooth-scroll/jquery.smooth-scroll.min.js",
-  "node_modules/plotly.js-dist-min/plotly.min.js",
 ];
 const sources = ["assets/js/plugins/jquery.greedy-navigation.js", "assets/js/_main.js"];
 const result = uglify.minify(Object.fromEntries(sources.map((file) => [file, read(file)])), {

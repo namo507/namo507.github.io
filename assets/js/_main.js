@@ -36,7 +36,7 @@ let setTheme = (theme) => {
   }
   document.documentElement.style.colorScheme = use_theme;
   document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
-    meta.content = use_theme === "dark" ? "#09101d" : "#f4f7fb";
+    meta.content = use_theme === "dark" ? "#0b0c11" : "#f3efe6";
   });
 };
 
@@ -52,34 +52,30 @@ var toggleTheme = () => {
    Plotly integration script so that Markdown codeblocks will be rendered
    ========================================================================== */
 
-// Read the Plotly data from the code block, hide it, and render the chart as new node. This allows for the 
-// JSON data to be retrieve when the theme is switched. The listener should only be added if the data is 
-// actually present on the page.
+// Read the Plotly data from the code block, hide it, and render the chart as a new node. Plotly is
+// ~3.5 MB, so it is fetched only on a page that actually has a ```plotly block (none ship today);
+// bundling it made every classic page download it.
 import { plotlyDarkLayout, plotlyLightLayout } from './theme.js';
-let plotlyElements = document.querySelectorAll("pre>code.language-plotly");
+const plotlyElements = document.querySelectorAll("pre>code.language-plotly");
 if (plotlyElements.length > 0) {
-  document.addEventListener("readystatechange", () => {
-    if (document.readyState === "complete") {
-      plotlyElements.forEach((elem) => {
-        // Parse the Plotly JSON data and hide it
-        var jsonData = JSON.parse(elem.textContent);
-        elem.parentElement.classList.add("hidden");
-
-        // Add the Plotly node
-        let chartElement = document.createElement("div");
-        elem.parentElement.after(chartElement);
-
-        // Set the theme for the plot and render it
-        const theme = (determineComputedTheme() === "dark") ? plotlyDarkLayout : plotlyLightLayout;
-        if (jsonData.layout) {
-          jsonData.layout.template = (jsonData.layout.template) ? { ...theme, ...jsonData.layout.template } : theme;
-        } else {
-          jsonData.layout = { template: theme };
-        }
-        Plotly.react(chartElement, jsonData.data, jsonData.layout);
-      });
-    }
-  });
+  const plotlyScript = document.createElement("script");
+  plotlyScript.src = "https://cdn.jsdelivr.net/npm/plotly.js-dist-min@3.4.0/plotly.min.js";
+  plotlyScript.onload = () => {
+    plotlyElements.forEach((elem) => {
+      const jsonData = JSON.parse(elem.textContent);
+      elem.parentElement.classList.add("hidden");
+      const chartElement = document.createElement("div");
+      elem.parentElement.after(chartElement);
+      const theme = (determineComputedTheme() === "dark") ? plotlyDarkLayout : plotlyLightLayout;
+      if (jsonData.layout) {
+        jsonData.layout.template = (jsonData.layout.template) ? { ...theme, ...jsonData.layout.template } : theme;
+      } else {
+        jsonData.layout = { template: theme };
+      }
+      window.Plotly.react(chartElement, jsonData.data, jsonData.layout);
+    });
+  };
+  document.head.appendChild(plotlyScript);
 }
 
 /* ==========================================================================
@@ -103,6 +99,14 @@ $(document).ready(function () {
 
   // Enable the theme toggle
   $('#theme-toggle').on('click', toggleTheme);
+  // The toggle is an <a role="button"> with no href, which the browser never
+  // activates from the keyboard on its own.
+  $('#theme-toggle > a').on('keydown', function (event) {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      toggleTheme();
+    }
+  });
 
   const syncMastheadState = function () {
     $('.masthead').toggleClass('is-scrolled', window.scrollY > 16);

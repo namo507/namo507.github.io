@@ -10,7 +10,7 @@
 
   <div class="portfolio-visual__content">
     <p class="portfolio-visual__eyebrow">{{ portfolio_post.date | date: "%Y" }}{% if primary_tag %} · {{ primary_tag }}{% endif %}</p>
-    <p class="portfolio-visual__title">{{ portfolio_post.title }}</p>
+    {% if include.detail %}<h1 class="portfolio-visual__title" itemprop="headline">{{ portfolio_post.title }}</h1>{% else %}<p class="portfolio-visual__title">{{ portfolio_post.title }}</p>{% endif %}
     {% if project_tags.size > 0 %}
       <div class="portfolio-visual__chips">
         {% for tag in project_tags limit: 3 %}

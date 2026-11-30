@@ -1,6 +1,10 @@
 {
   "version": 1,
   "locations": {
+    "College Park, MD, USA": {
+      "latitude": 38.980666,
+      "longitude": -76.9369189
+    },
     "St. Louis, MO, USA": {
       "latitude": 38.6254063,
       "longitude": -90.190009
@@ -11,6 +15,11 @@
       "title": "Analyzing Public Perceptions and Sentiment of Electric Vehicles in the Era of Sustainable Transformation",
       "venue": "80th Annual AAPOR Conference",
       "location": "St. Louis, MO, USA"
+    },
+    {
+      "title": "U.S. International Development and Foreign Aid Post-2025",
+      "venue": "OneAID Community \u00b7 UMD International Education Policy",
+      "location": "College Park, MD, USA"
     }
   ]
 }

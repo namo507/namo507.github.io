@@ -253,8 +253,10 @@
     }
   }
 
+  // Long values (the employer line) wrap instead of being clipped mid-word.
   li {
-    white-space: nowrap;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 
   a {
