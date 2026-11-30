@@ -160,6 +160,7 @@ MONITORED_WORKFLOWS = (
     "pages.yml",
     "sync_github_showcase.yml",
     "sync_linkedin_profile.yml",
+    "sync_research_profiles.yml",
     "scrape_talks.yml",
     "sync_esd_portfolio.yml",
 )

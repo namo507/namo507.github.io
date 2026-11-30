@@ -1,0 +1,42 @@
+name: Sync Research Profiles
+
+# ORCID works and Google Scholar metrics -> _data/research_profiles.json, which
+# index.html inlines at build time. A changed snapshot is committed here; the
+# Pages workflow then rebuilds and deploys (it listens for this workflow via
+# workflow_run, because pushes made with GITHUB_TOKEN trigger nothing).
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 5 * * *'
+  push:
+    branches: [main]
+    paths:
+      - scripts/sync_research_profiles.py
+      - scripts/tests/test_research_profiles.py
+      - .github/workflows/sync_research_profiles.yml
+
+concurrency:
+  group: repo-autocommit
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: ./.github/actions/setup-site
+      - name: Test the profile parsers
+        run: python -m unittest discover -s scripts/tests -v
+      - name: Refresh ORCID and Google Scholar data
+        run: python scripts/sync_research_profiles.py
+      - name: Validate and commit changed content
+        run: |
+          bash scripts/ci/commit-generated.sh 'chore: refresh research profiles' _data/research_profiles.json

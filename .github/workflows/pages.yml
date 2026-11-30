@@ -7,7 +7,7 @@ on:
     branches: [main]
   workflow_dispatch:
   workflow_run:
-    workflows: [Sync GitHub Showcase, Sync LinkedIn Profile, Scrape Talk Locations, Site Health (daily doctor)]
+    workflows: [Sync GitHub Showcase, Sync LinkedIn Profile, Sync Research Profiles, Scrape Talk Locations, Site Health (daily doctor)]
     types: [completed]
     branches: [main]
 

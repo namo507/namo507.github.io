@@ -1,6 +1,8 @@
 name: Site Health (daily doctor)
 
 on:
+  # Schedules stopped firing while the account was suspended (Oct-Nov 2026);
+  # changing this file on main makes GitHub register the schedule again.
   schedule:
     - cron: '30 7 * * *'
   workflow_dispatch:
