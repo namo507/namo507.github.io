@@ -95,7 +95,7 @@ window.SITE = {
       institution: "University of Maryland, College Park",
       degree: "M.S., Survey & Data Science (Data Science Track)",
       dates: "Aug 2024 – May 2026",
-      location: "College Park, MD",
+      location: "College Park, MD, USA",
       highlights: ["GPA: 3.814/4.0", "JPSM Dean's Fellowship 2025–26"],
       coursework: [
         "Statistical Modeling & ML I/II", "Fundamentals of Data Collection I/II",
@@ -107,7 +107,7 @@ window.SITE = {
       institution: "BITS Pilani",
       degree: "B.E. (Hons.) Civil Engineering · Minor: Data Science",
       dates: "Nov 2020 – Jul 2024",
-      location: "Pilani, India",
+      location: "Pilani, RJ, India",
       highlights: ["GPA: 3.327/4.0"],
       coursework: ["Foundations of Data Science", "ML", "AI", "Data Mining", "Probability & Statistics"],
     },
@@ -118,7 +118,7 @@ window.SITE = {
       org: "Institute for Mind and Brain, U. South Carolina",
       role: "Data Scientist II",
       dates: "May 2026 – Present",
-      location: "Columbia, SC",
+      location: "Columbia, SC, USA",
       current: true,
       // `hook` is the one line a role shows on the timeline; `bullets` stay
       // the full record behind the card (and the sync join on org + role).
@@ -133,7 +133,7 @@ window.SITE = {
       org: "Social Data Science Center, UMD",
       role: "Graduate Research Assistant",
       dates: "Jan 2026 – May 2026",
-      location: "College Park, MD",
+      location: "College Park, MD, USA",
       hook: "Automated an 18-dataset open-data catalog — 90% less manual upkeep.",
       bullets: [
         "Engineered Python automation suite over CKAN REST API managing the lifecycle of 18 datasets, ensuring 100% resource accessibility and data integrity.",
@@ -145,7 +145,7 @@ window.SITE = {
       org: "Institute for Social Research, U. Michigan",
       role: "Research Assistant",
       dates: "May 2025 – Dec 2025",
-      location: "Ann Arbor, MI",
+      location: "Ann Arbor, MI, USA",
       hook: "Fused broadband data for all 129,572 U.S. census tracts — 100% complete.",
       bullets: [
         "Deployed a geospatial integration pipeline across 129,572 U.S. census tracts and 3 RUCA strata, achieving 100% broadband completeness and reducing baseline missingness by 28.6%.",
@@ -157,7 +157,7 @@ window.SITE = {
       org: "Joint Program in Survey Methodology (JPSM)",
       role: "Teaching & Graduate Assistant",
       dates: "Feb 2025 – May 2026",
-      location: "College Park, MD",
+      location: "College Park, MD, USA",
       hook: "TA for graduate data privacy; rebuilt Canvas for 125+ students.",
       bullets: [
         "Assisted SURV735 (Data Privacy & Confidentiality), supporting 23 graduate students.",
@@ -168,7 +168,7 @@ window.SITE = {
       org: "Legistify Services Pvt. Ltd.",
       role: "Machine Learning Engineer",
       dates: "Jan 2024 – Jun 2024",
-      location: "Gurugram, India",
+      location: "Gurugram, HR, India",
       hook: "Logo similarity across 2.4M images at 92% precision; 70% less manual review.",
       bullets: [
         "Engineered a logo-similarity detection system across 2.4M images at 92% precision, cutting manual review by 70%.",
@@ -180,7 +180,7 @@ window.SITE = {
       org: "Accenture",
       role: "Advanced Application Engineering Analyst",
       dates: "Jun 2023 – Aug 2023",
-      location: "Bangalore, India",
+      location: "Bangalore, KA, India",
       hook: "Threat classification at 89% accuracy; 120+ vulnerabilities surfaced.",
       bullets: [
         "Threat-classification pipeline at 89% accuracy; -20% incident detection latency.",
@@ -192,7 +192,7 @@ window.SITE = {
       org: "Indian Red Cross Society",
       role: "Web Developer",
       dates: "May 2022 – Jul 2022",
-      location: "Bangalore, India",
+      location: "Bangalore, KA, India",
       hook: "Volunteer and donor registry in Drupal — 50% less manual entry.",
       bullets: [
         "Drupal CMS for volunteer registry and donor database — 50% less manual entry.",
@@ -282,7 +282,7 @@ window.SITE = {
       type: "Podcast",
       venue: "OneAID Community · UMD International Education Policy",
       date: "May 2026",
-      location: "College Park, MD",
+      location: "College Park, MD, USA",
       url: "https://www.youtube.com/watch?v=iCmVJxEPvAs",
       excerpt:
         "Produced the episode\u2019s audio with ElevenLabs generative AI \u2014 transcription of the interviews and the narrated voiceover \u2014 for a UMD seminar podcast with former USAID staff and Rep. John Olszewski. Co-authored the OneAID guest blog it accompanies.",

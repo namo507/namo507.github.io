@@ -115,7 +115,7 @@ layout: none
       if (meta) meta.content = "#05060a";
       var preload = document.createElement("link");
       preload.rel = "modulepreload";
-      preload.href = "/assets/cosmic/explainers-3d.min.js?v=20261130c";
+      preload.href = "/assets/cosmic/explainers-3d.min.js?v=20261130d";
       document.head.appendChild(preload);
 
       // Fade the overlay out while the scene is still loading: on a skip, a
@@ -156,7 +156,7 @@ layout: none
       setTimeout(function () { api.abort(false); }, 2600);
     })();
   </script>
-  <link rel="stylesheet" href="/assets/cosmic/styles.css?v=20261130c" />
+  <link rel="stylesheet" href="/assets/cosmic/styles.css?v=20261130d" />
 </head>
 <body data-screen-label="portfolio">
   <script>
@@ -202,7 +202,7 @@ layout: none
     </main>
   </div>
 
-  <script src="/assets/cosmic/data.js?v=20261130c"></script>
+  <script src="/assets/cosmic/data.js?v=20261130d"></script>
   <script>
     /* Live profile data, inlined at build time from the bot-maintained _data
        files: GitHub (Sync GitHub Showcase, every 6 hours) and ORCID + Google
@@ -251,7 +251,7 @@ layout: none
   </script>
 
   <!-- React and JSX are compiled into a local production bundle in CI. -->
-  <script defer src="/assets/cosmic/app.min.js?v=20261130c"></script>
+  <script defer src="/assets/cosmic/app.min.js?v=20261130d"></script>
 
   <script type="module">
     /* Section explainer scenes. Loaded after the app so the mount points exist;
@@ -259,7 +259,7 @@ layout: none
        whichever finishes first wins. Any failure here (missing module, no WebGL)
        leaves the page fully readable — the scenes are decorative. */
     try {
-      await import("/assets/cosmic/explainers-3d.min.js?v=20261130c");
+      await import("/assets/cosmic/explainers-3d.min.js?v=20261130d");
       if (window.Explainers3D) window.Explainers3D.mount();
     } catch (e) {
       /* decorative only */
