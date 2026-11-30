@@ -155,8 +155,18 @@ a smaller page rather than a broken one.
 ├── assets/             # CSS, JS, and other assets
 ├── files/              # PDFs and downloadable files
 ├── images/             # Image assets
+├── talkmap/            # Talk-map embed; scripts/scrape_talks.py geocodes _talks/
 └── _config.yml         # Site configuration
 ```
+
+The classic pages share the homepage's type and colour system (Bricolage
+Grotesque, Instrument Sans, JetBrains Mono; indigo accent; warm paper and
+near-black themes), set as tokens in `_sass/theme/_default_{light,dark}.scss`
+and `_sass/_themes.scss`. Heavy libraries load only where a page asks for them:
+add `math: true` to a page's front matter for MathJax, `mermaid: true` for
+Mermaid diagrams, and Plotly loads by itself on a page with a ` ```plotly `
+block. There are no blog posts; the feed link and the sitemap's Posts heading
+appear again once `_posts/` has entries.
 
 ## Running Locally
 
