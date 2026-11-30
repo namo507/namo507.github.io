@@ -1157,6 +1157,26 @@ button.card:hover .card__go, button.card:focus-visible .card__go { transform: tr
 
 .pub-links { margin-top: 22px; justify-content: center; }
 
+/* One quiet line of live Scholar metrics under the paper cards. */
+.scholar-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 22px;
+  margin-top: 14px;
+  padding: 14px 22px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+.scholar-line b { font-family: var(--display); font-size: 17px; font-weight: 700; color: var(--ink); }
+.scholar-line__label { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-mute); }
+.scholar-line a { margin-left: auto; }
+.wip__title { color: var(--ink); text-wrap: pretty; }
+a.wip__title:hover { color: var(--accent); }
+
 /* ── Skills ───────────────────────────────────────────────────────────────── */
 /* Lead group spans the row; the six behind it go 3 -> 2 -> 1 columns. */
 .skill-grid {
@@ -1319,21 +1339,24 @@ button.card:hover .card__go, button.card:focus-visible .card__go { transform: tr
 .recent__updated { font-size: 12.5px; color: var(--ink-mute); text-align: right; min-width: 76px; }
 
 /* ── Talks & teaching ─────────────────────────────────────────────────────── */
-/* Three tiles (one talk, two teaching roles): 3 -> 1 columns. */
+/* Four tiles (a podcast and a talk, then two teaching roles): a 2 x 2 grid,
+   talks on the first row and teaching on the second; 1 column on phones. */
 .card-grid-340 {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
   margin-top: 32px;
 }
-@media (max-width: 899px) { .card-grid-340 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 719px) { .card-grid-340 { grid-template-columns: minmax(0, 1fr); } }
 
 .card--talk, .card--teach { padding: 26px 28px; border-radius: 22px; }
 
 .card--talk .card__title, .card--teach .card__title { margin-top: 14px; font-size: clamp(21px, 1.8vw, 24px); }
 .card--talk .card__venue, .card--teach .card__venue { margin-top: 8px; font-size: 14.5px; font-weight: 500; color: var(--accent); }
 .card--talk .card__body, .card--teach .card__body { margin-top: 12px; font-size: 15.5px; }
-.card--talk .card__cta { font-family: var(--mono); font-size: 13px; color: var(--accent); }
+.card__links { display: inline-flex; flex-wrap: wrap; gap: 6px 16px; margin-left: auto; }
+.card__link { font-family: var(--mono); font-size: 13px; color: var(--accent); white-space: nowrap; }
+.card__link:hover { color: var(--ink); }
 
 /* ── Contact ──────────────────────────────────────────────────────────────── */
 .contact {

@@ -252,6 +252,35 @@ The GitHub showcase data is generated automatically rather than maintained by ha
 - Generated site data is written to `_data/github.yml`
 - Refresh locally with `python3 scripts/sync_github_showcase.py`
 - Scheduled refresh runs via `.github/workflows/sync_github_showcase.yml`
+- The homepage reads the same file: `index.html` inlines its repository
+  counts, language mix and recent pushes at build time (`window.SITE_LIVE`),
+  falling back to the hand-authored values in `assets/cosmic/data.js`
+
+## Live profile data on the homepage
+
+Changes made on the profiles below reach the site without editing it. Each
+bot commits only validated, changed data, and the Pages workflow rebuilds when
+any of them finishes (`workflow_run`, since pushes made with `GITHUB_TOKEN`
+trigger nothing on their own).
+
+| Source | Workflow (schedule) | Data file | Shown on the homepage |
+| --- | --- | --- | --- |
+| GitHub | `sync_github_showcase.yml` (every 6 h) | `_data/github.yml` | Repository counts, language mix, recently pushed |
+| ORCID | `sync_research_profiles.yml` (daily) | `_data/research_profiles.json` | "In the pipeline" list and its count in the Research title |
+| Google Scholar | `sync_research_profiles.yml` (daily) | `_data/research_profiles.json` | Citations, h-index, i10-index; "Cited by" on each paper |
+| LinkedIn | `sync_linkedin_profile.yml` (every 5 days) | `_data/linkedin_*`, `assets/cosmic/linkedin.generated.js` | Canonical profile link; the snapshot renders on the classic pages |
+
+`scripts/sync_research_profiles.py` reads ORCID's official public API. Google
+Scholar has no API, so the script makes one request per run for the public
+profile page, which Scholar's robots.txt allows (`Allow: /citations?user=`);
+pagination is disallowed there and never requested. If a source errors,
+returns a bot-check page or changes its markup, the last validated snapshot
+is kept and the run reports the source as `blocked` or `error` in its summary.
+The script never retries around bot detection. Parser regression tests live
+in `scripts/tests/` and run in both the sync and the Pages workflows.
+
+Pushing changes to files under `.github/workflows/` needs a token with the
+`workflow` scope (`gh auth refresh -h github.com -s workflow`).
 
 ## LinkedIn Portfolio Sync
 

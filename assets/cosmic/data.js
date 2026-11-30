@@ -274,7 +274,24 @@ window.SITE = {
     },
   ],
 
+  // Talks and media, newest first. `links` puts one or more links in the
+  // tile's footer; `tags` are optional chips.
   talks: [
+    {
+      title: "U.S. International Development and Foreign Aid Post-2025",
+      type: "Podcast",
+      venue: "OneAID Community · UMD International Education Policy",
+      date: "May 2026",
+      location: "College Park, MD",
+      url: "https://www.youtube.com/watch?v=iCmVJxEPvAs",
+      excerpt:
+        "Produced the episode\u2019s audio with ElevenLabs generative AI \u2014 transcription of the interviews and the narrated voiceover \u2014 for a UMD seminar podcast with former USAID staff and Rep. John Olszewski. Co-authored the OneAID guest blog it accompanies.",
+      tags: ["ElevenLabs", "Generative AI audio"],
+      links: [
+        { label: "Listen", url: "https://www.youtube.com/watch?v=iCmVJxEPvAs" },
+        { label: "Read the blog", url: "https://oneaidcommunity.org/2026/05/30/us-international-development-foreign-aid-post-2025/" },
+      ],
+    },
     {
       title: "Analyzing Public Perceptions and Sentiment of Electric Vehicles in the Era of Sustainable Transformation",
       type: "Conference Presentation",
@@ -284,6 +301,7 @@ window.SITE = {
       url: "https://aapor.confex.com/aapor/2025/meetingapp.cgi/Paper/3714",
       excerpt:
         "Presented transformer-based EV sentiment research at AAPOR — 1.1M+ post pipeline, 91.6% DistilBERT accuracy, and measurable LLM sentiment bias.",
+      links: [{ label: "Conference page", url: "https://aapor.confex.com/aapor/2025/meetingapp.cgi/Paper/3714" }],
     },
   ],
 

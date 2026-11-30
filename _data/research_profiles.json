@@ -1,0 +1,243 @@
+{
+  "generated_by": "scripts/sync_research_profiles.py",
+  "orcid": {
+    "status": "ok",
+    "message": "",
+    "last_success_at": "2026-11-30T04:02:30Z",
+    "id": "0009-0005-7920-8350",
+    "profile_url": "https://orcid.org/0009-0005-7920-8350",
+    "works": [
+      {
+        "title": "Benchmarking In-Context Learning against Chained Equations: A Simulation Study on Item Nonresponse Adjustment",
+        "type": "working-paper",
+        "label": "Working paper",
+        "year": 2026,
+        "venue": "University of Maryland",
+        "url": null,
+        "put_code": 211430369
+      },
+      {
+        "title": "Guest Blog: The Future of International Aid and Development: Lessons at the Intersection of Scholarship and Practice",
+        "type": "blog-post",
+        "label": "Blog post",
+        "year": 2026,
+        "venue": "OneAID Community",
+        "url": "https://oneaidcommunity.org/2026/05/30/us-international-development-foreign-aid-post-2025/",
+        "put_code": 216682249
+      },
+      {
+        "title": "Multi-Stage Area Probability Sample Design for the Detroit Transportation Security Survey",
+        "type": "working-paper",
+        "label": "Working paper",
+        "year": 2026,
+        "venue": "University of Maryland",
+        "url": null,
+        "put_code": 211430376
+      },
+      {
+        "title": "PSID Generic Crisis Module – NLP Utility-Burden Optimization for Survey Question Selection",
+        "type": "other",
+        "label": "Research output",
+        "year": 2026,
+        "venue": "Panel Study of Income Dynamics (PSID) / University of Maryland",
+        "url": null,
+        "put_code": 212074417
+      },
+      {
+        "title": "State of Connecticut Department of Transportation: CTtransit Fixed-Route Bus System",
+        "type": "working-paper",
+        "label": "Working paper",
+        "year": 2026,
+        "venue": "University of Maryland",
+        "url": null,
+        "put_code": 211430403
+      },
+      {
+        "title": "Analyzing Public Perceptions and Sentiments of EVs in the Era of Sustainable Transformation",
+        "type": "other",
+        "label": "Research output",
+        "year": 2025,
+        "venue": "University of Maryland",
+        "url": null,
+        "put_code": 200804425
+      },
+      {
+        "title": "English Premier League Spending Analysis and Predictions",
+        "type": "other",
+        "label": "Research output",
+        "year": 2025,
+        "venue": "University of Maryland",
+        "url": null,
+        "put_code": 200804436
+      },
+      {
+        "title": "Player Market Value Analysis in Elite European Football",
+        "type": "other",
+        "label": "Research output",
+        "year": 2025,
+        "venue": "University of Maryland",
+        "url": null,
+        "put_code": 200804387
+      },
+      {
+        "title": "Achieving Sustainability in Supply Chain During Disruption Times: Role of Industry 4.0",
+        "type": "book-chapter",
+        "label": "Book chapter",
+        "year": 2024,
+        "venue": "Lecture Notes in Networks and Systems",
+        "url": "http://dx.doi.org/10.1007/978-981-99-9521-9_19",
+        "put_code": 198873132
+      },
+      {
+        "title": "Analyzing public perceptions and sentiments of evs in the era of sustainable transformation",
+        "type": "conference-paper",
+        "label": "Conference paper",
+        "year": 2024,
+        "venue": "80th Annual Conference of the American Association for Public Opinion Research (AAPOR)",
+        "url": "https://aapor.confex.com/aapor/2025/meetingapp.cgi/Paper/3714",
+        "put_code": 198873390
+      },
+      {
+        "title": "Air Pollution Abatement and Modeling",
+        "type": "other",
+        "label": "Research output",
+        "year": 2023,
+        "venue": "Birla Institute of Technology and Science, Pilani",
+        "url": null,
+        "put_code": 200804465
+      },
+      {
+        "title": "Applications of ML/IOT in concrete technology and structural health monitoring",
+        "type": "other",
+        "label": "Research output",
+        "year": 2023,
+        "venue": "Birla Institute of Technology and Science, Pilani",
+        "url": null,
+        "put_code": 200804489
+      },
+      {
+        "title": "LEXNet for Internet Traffic Classification",
+        "type": "other",
+        "label": "Research output",
+        "year": 2023,
+        "venue": "Birla Institute of Technology and Science, Pilani",
+        "url": null,
+        "put_code": 200804493
+      },
+      {
+        "title": "Active Learning for Forest Cover Classification",
+        "type": "other",
+        "label": "Research output",
+        "year": 2022,
+        "venue": "Birla Institute of Technology and Science, Pilani",
+        "url": null,
+        "put_code": 200804510
+      },
+      {
+        "title": "Adult Income Classification",
+        "type": "other",
+        "label": "Research output",
+        "year": 2022,
+        "venue": "Birla Institute of Technology and Science, Pilani",
+        "url": null,
+        "put_code": 200804590
+      },
+      {
+        "title": "Automated Plagiarism Detector",
+        "type": "other",
+        "label": "Research output",
+        "year": 2022,
+        "venue": "Birla Institute of Technology and Science, Pilani",
+        "url": null,
+        "put_code": 200804526
+      },
+      {
+        "title": "Convolutional Neural Networks",
+        "type": "other",
+        "label": "Research output",
+        "year": 2022,
+        "venue": "Birla Institute of Technology and Science, Pilani",
+        "url": null,
+        "put_code": 200804540
+      },
+      {
+        "title": "Design of Experiments",
+        "type": "other",
+        "label": "Research output",
+        "year": 2022,
+        "venue": "Birla Institute of Technology and Science, Pilani",
+        "url": null,
+        "put_code": 200804555
+      },
+      {
+        "title": "Performance Based Seismic Design",
+        "type": "other",
+        "label": "Research output",
+        "year": 2022,
+        "venue": "Birla Institute of Technology and Science, Pilani",
+        "url": null,
+        "put_code": 200804616
+      },
+      {
+        "title": "Statistical Analysis And Forecasting Of Solar Energy",
+        "type": "other",
+        "label": "Research output",
+        "year": 2022,
+        "venue": "Birla Institute of Technology and Science, Pilani",
+        "url": null,
+        "put_code": 200804568
+      },
+      {
+        "title": "Taj Mahal Saving The Corroding Beauty Environmental Impact Assessment",
+        "type": "other",
+        "label": "Research output",
+        "year": 2022,
+        "venue": "Birla Institute of Technology and Science, Pilani",
+        "url": null,
+        "put_code": 200804583
+      },
+      {
+        "title": "Voice Gender Recognition",
+        "type": "other",
+        "label": "Research output",
+        "year": 2022,
+        "venue": "Birla Institute of Technology and Science, Pilani",
+        "url": null,
+        "put_code": 200804602
+      }
+    ]
+  },
+  "scholar": {
+    "status": "ok",
+    "message": "",
+    "last_success_at": "2026-11-30T04:02:30Z",
+    "user": "7bvTB-sAAAAJ",
+    "profile_url": "https://scholar.google.com/citations?user=7bvTB-sAAAAJ&hl=en",
+    "name": "Namit Shrivastava",
+    "metrics": {
+      "citations": 2,
+      "citations_since": 2,
+      "h_index": 1,
+      "h_index_since": 1,
+      "i10_index": 0,
+      "i10_index_since": 0,
+      "since_year": 2021
+    },
+    "publications": [
+      {
+        "title": "Achieving sustainability in supply chain during disruption times: role of industry 4.0",
+        "authors": "N Shrivastava, MK Srivastava",
+        "venue": "International Conference on Advances in Data-driven Computing and�… , 2023",
+        "year": 2023,
+        "cited_by": 2
+      },
+      {
+        "title": "Analyzing Public Perceptions and Sentiment of Electric Vehicles in the Age of Sustainable Transformation",
+        "authors": "S Chakravarty, N Shrivastava",
+        "venue": "80th Annual AAPOR Conference , 2025",
+        "year": 2025,
+        "cited_by": 0
+      }
+    ]
+  }
+}

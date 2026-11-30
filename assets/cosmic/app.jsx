@@ -53,8 +53,93 @@ function normalizeLinkedInSync(sync) {
   return sync;
 }
 
+// ── Live profile data ───────────────────────────────────────────────────────
+// window.SITE_LIVE is inlined by Jekyll from the bot-maintained _data files
+// (GitHub showcase, ORCID, Google Scholar). Every field is validated before it
+// replaces a hand-authored value, so a bad or partial sync can only fall back
+// to data.js, never blank a section.
+const LANG_SHORT = { "Jupyter Notebook": "Jupyter", Repository: "Repo", "Multi-language": "Repo" };
+const NUMBER_WORDS = ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"];
+
+function countWord(n, capital) {
+  const word = NUMBER_WORDS[n] || String(n);
+  return capital ? word.charAt(0).toUpperCase() + word.slice(1) : word;
+}
+
+function normTitle(title) {
+  return String(title || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+// Two titles name the same work when most of their longer words overlap --
+// ORCID, Scholar and data.js each word the same paper slightly differently.
+function sameWork(a, b) {
+  const wa = normTitle(a).split(" ").filter((w) => w.length > 3);
+  const wb = new Set(normTitle(b).split(" ").filter((w) => w.length > 3));
+  if (!wa.length || !wb.size) return false;
+  return wa.filter((w) => wb.has(w)).length / Math.min(wa.length, wb.size) >= 0.6;
+}
+
+function mergeLive(base, live) {
+  if (!live || typeof live !== "object") return base;
+  const out = { ...base, github: { ...base.github } };
+
+  const gh = live.github;
+  if (gh && Array.isArray(gh.stats)) {
+    const count = (label) => {
+      const hit = gh.stats.find((st) => st && st.label === label);
+      return hit && Number.isFinite(Number(hit.value)) ? String(hit.value) : null;
+    };
+    const fresh = { "Public repositories": count("Public repositories"), "Original builds": count("Original builds") };
+    out.github.stats = base.github.stats.map((st) => (fresh[st.k] ? { ...st, v: fresh[st.k] } : st));
+  }
+  if (gh && Array.isArray(gh.language_mix)) {
+    const mix = gh.language_mix
+      .filter((l) => l && l.language && Number(l.count) > 0)
+      .map((l) => ({ lang: l.language, count: Number(l.count) }));
+    if (mix.length >= 2) out.github.languageMix = mix.slice(0, 7);
+  }
+  if (Array.isArray(live.githubRecent)) {
+    const recent = live.githubRecent
+      .filter((r) => r && r.name && /^https:\/\/github\.com\//.test(r.url || ""))
+      .map((r) => ({ name: r.name, lang: LANG_SHORT[r.language] || r.language || "Repo", updated: r.updated || "", url: r.url }));
+    if (recent.length >= 4) out.github.recent = recent.slice(0, 8);
+  }
+
+  const research = live.research && typeof live.research === "object" ? live.research : {};
+  const scholar = research.scholar;
+  if (scholar && scholar.metrics && Number.isFinite(scholar.metrics.citations)) {
+    out.scholar = {
+      citations: scholar.metrics.citations,
+      hIndex: scholar.metrics.h_index,
+      i10: scholar.metrics.i10_index,
+      url: scholar.profile_url,
+    };
+    if (Array.isArray(scholar.publications)) {
+      out.publications = base.publications.map((pub) => {
+        const hit = scholar.publications.find((sp) => sp && sameWork(pub.title, sp.title));
+        return hit && Number.isFinite(hit.cited_by) ? { ...pub, citedBy: hit.cited_by } : pub;
+      });
+    }
+  }
+
+  // ORCID pipeline: working papers and preprints, plus the latest year's other
+  // outputs (a guest blog, a research module), minus the published papers.
+  const orcid = research.orcid;
+  if (orcid && Array.isArray(orcid.works) && orcid.works.length) {
+    const recentTypes = ["other", "blog-post", "report", "dissertation-thesis"];
+    const years = orcid.works.filter((w) => w && recentTypes.includes(w.type) && w.year).map((w) => w.year);
+    const latest = years.length ? Math.max(...years) : 0;
+    const pipeline = orcid.works
+      .filter((w) => w && w.title && (w.type === "working-paper" || w.type === "preprint" || (recentTypes.includes(w.type) && w.year === latest)))
+      .filter((w) => !base.publications.some((pub) => sameWork(pub.title, w.title)))
+      .map((w) => ({ title: w.title, kind: w.label || "Research output", year: w.year ? String(w.year) : "", url: w.url || orcid.profile_url }));
+    if (pipeline.length) out.worksInProgress = pipeline;
+  }
+  return out;
+}
+
 function buildData() {
-  const base = mergePortfolioSyncIntoSite(window.SITE, window.PORTFOLIO_SYNC);
+  const base = mergeLive(mergePortfolioSyncIntoSite(window.SITE, window.PORTFOLIO_SYNC), window.SITE_LIVE);
   const linkedin = normalizeLinkedInSync(window.LINKEDIN_SYNC);
   if (!linkedin) return { ...base, linkedin: null };
 
@@ -133,6 +218,7 @@ const FACTS = [
   "€38bn football transfer market modeled over 7,023 player-season observations; 78% of player-level variance explained.",
   "A two-day blood drive: 60+ volunteers, 1,000+ donor records, 844 successful donations.",
   "+0.57 systematic positive bias found in LLM sentiment vs Reddit data, F(2,549)=28.43, p<0.001.",
+  "The OneAID seminar podcast on aid after USAID: interviews transcribed and voiced with ElevenLabs generative AI.",
 ];
 
 // ── App ─────────────────────────────────────────────────────────────────────
@@ -593,8 +679,9 @@ class Portfolio extends React.Component {
     const repoCount = (D.github.stats[0] || {}).v || "40+";
     const t = q.toLowerCase();
     const rules = [
+      [/podcast|elevenlabs|voice|audio|oneaid|usaid|foreign aid/, "The OneAID podcast on U.S. international development after USAID, from a UMD International Education Policy seminar. I produced its audio with ElevenLabs generative AI \u2014 transcription of the interviews and the narrated voiceover \u2014 and co-authored the guest blog it accompanies. Both are linked under Talks & Teaching."],
       [/talk|present|aapor|keynote/, "One so far \u2014 AAPOR\u2019s 80th, St. Louis, May 2025. I took the EV sentiment work there: 1.1M+ posts, DistilBERT at 91.6%, and the part people asked about most, where the LLMs were quietly biased. Full details under Talks & Teaching."],
-      [/publicat|publish|paper|article|journal|conference|scholar|orcid/, "Two so far. A Springer article on keeping supply chains sustainable through disruption \u2014 fuzzy-AHP over 200+ experts, 2024 \u2014 and the AAPOR 2025 paper on EV sentiment, DistilBERT at 91.6% across 1.1M+ posts. Five more are working their way through the 2026 pipeline; ORCID has them."],
+      [/publicat|publish|paper|article|journal|conference|scholar|orcid/, "Two so far. A Springer article on keeping supply chains sustainable through disruption \u2014 fuzzy-AHP over 200+ experts, 2024 \u2014 and the AAPOR 2025 paper on EV sentiment, DistilBERT at 91.6% across 1.1M+ posts. " + countWord(D.worksInProgress.length, true) + " more are in the pipeline on ORCID" + (D.scholar ? ", and Google Scholar counts " + D.scholar.citations + " citations so far." : ".")],
       [/skill|technolog|program|python|stack|pytorch/, "Strongest ground is survey and research methods (98%), then AI/ML (95%), core AI systems (91%) and programming (84%). Day to day that means Python and R, PyTorch and TensorFlow, Hugging Face and LangChain, on whichever of AWS, Azure or GCP the project lives."],
       [/educat|degree|university|gpa|bits|umd/, "An M.S. in Survey & Data Science from Maryland \u2014 3.814/4.0, and a JPSM Dean's Fellow in 2025\u201326. Before that, civil engineering at BITS Pilani with a data science minor, 3.327/4.0. The route here was not a straight line."],
       [/project|build|portfolio/, "Twenty of them. The ones I get asked about most: EV sentiment across 1.1M+ posts at 91.6%, football market value over 7,023 player-seasons, LEXNet squeezing a CNN down by 97%, and the broadband pipeline covering 129K census tracts. Open any card for how it actually went."],
@@ -1051,7 +1138,7 @@ class Portfolio extends React.Component {
           {/* ── Publications ───────────────────────────────────────────── */}
           <section id="publications" className="sec">
             {this.renderHead("03", "Research output",
-              "Two published papers, *five more* in the pipeline.",
+              countWord(D.publications.length, true) + " published papers, *" + countWord(D.worksInProgress.length) + " more* in the pipeline.",
               null,
               "stack")}
             <div className="pub-grid">
@@ -1068,13 +1155,13 @@ class Portfolio extends React.Component {
                     body: p.excerpt,
                     stats: p.stats,
                     hasStats: true,
-                    bullets: [p.citation],
+                    bullets: [p.citation].concat(p.citedBy ? ["Cited by " + p.citedBy + " on Google Scholar."] : []),
                     hasBullets: true,
                     url: p.url,
                     urlLabel: "Read paper ↗",
                   }, ev)}
                 >
-                  <div className="mono-meta">{p.category} · {p.date}</div>
+                  <div className="mono-meta">{p.category} · {p.date}{p.citedBy ? " · Cited by " + p.citedBy : ""}</div>
                   <h3 className="card__title">{p.title}</h3>
                   <p className="card__venue">{p.venue}</p>
                   <p className="card__body">{p.hook || p.excerpt}</p>
@@ -1094,16 +1181,29 @@ class Portfolio extends React.Component {
               ))}
             </div>
 
-            {/* The 2026 pipeline is real but secondary: one line until opened. */}
+            {/* Live from Google Scholar (Sync Research Profiles, daily). */}
+            {D.scholar ? (
+              <p className="scholar-line" data-reveal="1">
+                <span className="scholar-line__label">Google Scholar</span>
+                <span><b>{D.scholar.citations}</b> {D.scholar.citations === 1 ? "citation" : "citations"}</span>
+                <span>h-index <b>{D.scholar.hIndex}</b></span>
+                <span>i10-index <b>{D.scholar.i10}</b></span>
+                <a href={D.scholar.url} target="_blank" rel="noopener">Profile ↗</a>
+              </p>
+            ) : null}
+
+            {/* The pipeline (from ORCID) is real but secondary: one line until opened. */}
             <details className="fold wip" data-reveal="1">
               <summary>
-                <span className="mono-meta">2026 pipeline · {D.worksInProgress.length} works in progress</span>
+                <span className="mono-meta">In the pipeline · {D.worksInProgress.length} on ORCID</span>
                 <span className="fold__chev" aria-hidden="true">▾</span>
               </summary>
               <ul className="wip__list">
                 {D.worksInProgress.map((w) => (
                   <li className="wip__row" key={w.title}>
-                    <span style={{ textWrap: "pretty" }}>{w.title}</span>
+                    {w.url
+                      ? <a className="wip__title" href={w.url} target="_blank" rel="noopener">{w.title}</a>
+                      : <span className="wip__title">{w.title}</span>}
                     <span className="wip__kind">{w.kind} · {w.year}</span>
                   </li>
                 ))}
@@ -1286,16 +1386,25 @@ class Portfolio extends React.Component {
               null,
               "wave")}
             <div className="card-grid-340">
+              {/* Talks and media first (newest first), then teaching: four
+                  tiles, a 2 x 2 grid with talks on one row, teaching on the next.
+                  A tile can carry several links (a podcast and its blog), so
+                  the links sit in the footer instead of wrapping the card. */}
               {D.talks.map((t) => (
-                <a className="card card--talk" href={t.url} target="_blank" rel="noopener" data-reveal="1" key={t.title}>
-                  <div className="mono-meta">Talk · {t.date}</div>
+                <div className="card card--talk" data-reveal="1" key={t.title}>
+                  <div className="mono-meta">{t.type} · {t.date}</div>
                   <h3 className="card__title">{t.title}</h3>
-                  <p className="card__venue">{t.venue} · {t.location}</p>
+                  <p className="card__venue">{t.venue}{t.location ? " · " + t.location : ""}</p>
                   <p className="card__body">{t.excerpt}</p>
                   <div className="card__foot">
-                    <span className="card__cta">Conference page ↗</span>
+                    {(t.tags || []).map((tg) => <span className="tag" key={tg}>{tg}</span>)}
+                    <span className="card__links">
+                      {(t.links || [{ label: "Open", url: t.url }]).map((l) => (
+                        <a className="card__link" href={l.url} target="_blank" rel="noopener" key={l.url}>{l.label} ↗</a>
+                      ))}
+                    </span>
                   </div>
-                </a>
+                </div>
               ))}
               {D.teaching.map((t, i) => (
                 <div className="card card--teach" id={i === 0 ? "teaching" : undefined} data-reveal="1" key={t.title}>
