@@ -4,7 +4,8 @@ window.SITE = {
     name: "Namit Shrivastava",
     avatarUrl: "/images/IMG_6432.jpg?v=20261026",
     pronouns: "he/him",
-    headline: "Designing rigorous measurement systems for AI-enabled research.",
+    // A *starred* run renders as the headline's italic serif accent word.
+    headline: "Designing rigorous *measurement* systems for AI-enabled research.",
     eyebrow: "Survey Methodology · Data Science · Responsible AI",
     role: "Data Scientist II · Institute for Mind and Brain, USC",
     location: "San Diego, CA, USA",
@@ -61,6 +62,29 @@ window.SITE = {
     { metric: "844", title: "Blood donations", detail: "Helped organize a two-day blood donation drive with 60+ volunteers and 1,000+ donor records." },
   ],
 
+  // Institutions behind the work, in rough reverse chronology, for the
+  // marquee under the hero.
+  affiliations: [
+    "Institute for Mind and Brain · USC",
+    "Social Data Science Center · UMD",
+    "Institute for Social Research · U. Michigan",
+    "Joint Program in Survey Methodology",
+    "University of Maryland",
+    "AAPOR",
+    "Springer",
+    "Legistify",
+    "Accenture",
+    "Indian Red Cross Society",
+    "BITS Pilani",
+  ],
+
+  // Honours as seals under the education tiles (from `achievements` below).
+  honors: [
+    { top: "Fellowship", big: "Dean's", bottom: "JPSM · UMD · 2025–26" },
+    { top: "HRD · Rank", big: "1st", bottom: "of 180 · BITS Pilani" },
+    { top: "Water & Wastewater", big: "Top 10", bottom: "of 98 · BITS Pilani" },
+  ],
+
   interests: [
     "Survey Methodology", "Causal Inference", "Transformer NLP", "Geospatial Analysis",
     "Privacy-Preserving AI", "Statistical Modeling", "Deep Learning", "Sentiment Analysis",
@@ -84,7 +108,7 @@ window.SITE = {
       degree: "B.E. (Hons.) Civil Engineering · Minor: Data Science",
       dates: "Nov 2020 – Jul 2024",
       location: "Pilani, India",
-      highlights: ["GPA: 3.327/4.0", "1st of 180 in HRD"],
+      highlights: ["GPA: 3.327/4.0"],
       coursework: ["Foundations of Data Science", "ML", "AI", "Data Mining", "Probability & Statistics"],
     },
   ],

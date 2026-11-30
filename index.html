@@ -22,7 +22,7 @@ layout: none
   <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-180x180.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Serif:ital@0;1&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <script>
     /* Pre-paint theme init — runs before the stylesheet paints so there is no
        flash when a visitor prefers (or previously chose) the light theme.
@@ -38,11 +38,11 @@ layout: none
         document.documentElement.setAttribute("data-theme", window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
       }
       var color = document.querySelector('meta[name="theme-color"]');
-      if (color) color.content = document.documentElement.getAttribute("data-theme") === "light" ? "#f4f4f1" : "#0b0c11";
+      if (color) color.content = document.documentElement.getAttribute("data-theme") === "light" ? "#f3efe6" : "#0b0c11";
       document.documentElement.setAttribute("data-js", "1");
     })();
   </script>
-  <link rel="stylesheet" href="/assets/cosmic/styles.css?v=20261125a" />
+  <link rel="stylesheet" href="/assets/cosmic/styles.css?v=20261129a" />
 </head>
 <body data-screen-label="portfolio">
   <a class="skip-link" href="#content">Skip to content</a>
@@ -62,7 +62,7 @@ layout: none
     </main>
   </div>
 
-  <script src="/assets/cosmic/data.js?v=20261125a"></script>
+  <script src="/assets/cosmic/data.js?v=20261129a"></script>
   <script>
     /* Both generated files are machine-managed and may be absent or stale; the
        app renders from window.SITE alone if either fetch fails, so resolve on
@@ -96,7 +96,7 @@ layout: none
   </script>
 
   <!-- React and JSX are compiled into a local production bundle in CI. -->
-  <script defer src="/assets/cosmic/app.min.js?v=20261125a"></script>
+  <script defer src="/assets/cosmic/app.min.js?v=20261129a"></script>
 
   <script type="module">
     /* Section explainer scenes. Loaded after the app so the mount points exist;
@@ -104,7 +104,7 @@ layout: none
        whichever finishes first wins. Any failure here (missing module, no WebGL)
        leaves the page fully readable — the scenes are decorative. */
     try {
-      await import("/assets/cosmic/explainers-3d.min.js?v=20261125a");
+      await import("/assets/cosmic/explainers-3d.min.js?v=20261129a");
       if (window.Explainers3D) window.Explainers3D.mount();
     } catch (e) {
       /* decorative only */

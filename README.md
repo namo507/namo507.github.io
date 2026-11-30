@@ -101,6 +101,17 @@ layer, and detail is one click away (a card overlay, the collapsed project
 index, or a "show more" toggle). Tile grids use fixed column counts matched to
 their item counts, so no breakpoint leaves a half-empty row.
 
+Type and motion follow one system. Headlines and big numbers use Bricolage
+Grotesque; wrapping words in `*asterisks*` in a title (or in `profile.headline`)
+sets them as the italic Instrument Serif accent in the second accent colour;
+labels, meta and chips use JetBrains Mono. Headline words rise out of masks as
+sections reveal, the hero metrics settle like a split-flap board, the
+"currently building" word swaps through a blur, affiliations scroll on a
+marquee, the experience gutter leads with each role's start year, and wide
+screens get a chapter rail with scroll progress. All motion is transform,
+opacity or filter only and is switched off under `prefers-reduced-motion`.
+The light theme is warm paper; both themes share the indigo interactive accent.
+
 Both generated files are optional at runtime: the loader resolves on error and
 the app renders from `window.SITE` alone, so a failed or stale sync degrades to
 a smaller page rather than a broken one.

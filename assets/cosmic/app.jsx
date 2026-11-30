@@ -92,13 +92,38 @@ const TOOL_PEEK = 5;
 // Repositories shown before "Show more".
 const REPO_PEEK = 4;
 
-// Hyphenated compounds ("AI-enabled") must not break at the hyphen: a balanced
-// display headline otherwise strands "AI-" at the end of one line. Wrapping
-// the whole word in a no-wrap span keeps the text selectable and searchable.
-function keepHyphenated(text) {
-  return String(text || "").split(/(\S+-\S+)/).map((part, i) =>
-    i % 2 ? <span className="nowrap" key={i}>{part}</span> : part);
+// Display headlines. Each word gets its own mask for the rise-in reveal (and,
+// being an inline-block, never breaks at an inner hyphen like "AI-enabled"),
+// and a *starred* run becomes the italic serif accent. Spaces stay real text
+// nodes, so the heading still reads and copies as one sentence.
+function renderTitle(text) {
+  const out = [];
+  let n = 0;
+  String(text || "").split(/(\*[^*]+\*)/).forEach((part, pi) => {
+    if (!part) return;
+    const accent = part.length > 2 && part[0] === "*" && part[part.length - 1] === "*";
+    const nodes = (accent ? part.slice(1, -1) : part).split(/(\s+)/).map((w, wi) => {
+      if (!w) return null;
+      if (/^\s+$/.test(w)) return " ";
+      const node = <span className="rv" key={pi + "-" + wi}><span style={{ "--i": n }}>{w}</span></span>;
+      n += 1;
+      return node;
+    });
+    out.push(accent
+      ? <em className="accent" key={"a" + pi}>{nodes}</em>
+      : <React.Fragment key={"t" + pi}>{nodes}</React.Fragment>);
+  });
+  return out;
 }
+
+// "May 2026 – Present" -> "2026": the timeline gutter leads with the year.
+function startYear(dates) {
+  const m = /(\d{4})/.exec(dates || "");
+  return m ? m[1] : "";
+}
+
+// Three-letter chapter codes for the progress rail.
+const RAIL_CODES = { experience: "Exp", projects: "Work", publications: "Pubs", skills: "Stack", code: "Code", talks: "Talks", contact: "Hello" };
 
 const FACTS = [
   "129,572 U.S. census tracts analyzed — every tract in the country — for broadband completeness.",
@@ -143,7 +168,9 @@ class Portfolio extends React.Component {
     this.msgsRef = React.createRef();
     this.fillRef = React.createRef();
     this.typedRef = React.createRef();
+    this.railRef = React.createRef();
     this.metricRefs = [];
+    this._pr = -1;
     this._ep = -1;
     this.reduced = false;
   }
@@ -275,6 +302,16 @@ class Portfolio extends React.Component {
     // it through state re-rendered the whole app for each 0.4% of travel --
     // a few hundred renders per pass down the timeline. Writing the variable
     // directly keeps the fill smooth and costs no React work at all.
+    const rail = this.railRef.current;
+    if (rail) {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const pr = Math.min(1, Math.max(0, window.scrollY / max));
+      if (Math.abs(pr - this._pr) > 0.002) {
+        this._pr = pr;
+        rail.style.setProperty("--progress", pr.toFixed(4));
+      }
+    }
+
     const tl = document.getElementById("exp-timeline");
     const fill = this.fillRef.current;
     if (tl && fill) {
@@ -411,7 +448,7 @@ class Portfolio extends React.Component {
   applyTheme(next, persist) {
     document.documentElement.setAttribute("data-theme", next);
     const themeColor = document.querySelector('meta[name="theme-color"]');
-    if (themeColor) themeColor.setAttribute("content", next === "light" ? "#f4f4f1" : "#0b0c11");
+    if (themeColor) themeColor.setAttribute("content", next === "light" ? "#f3efe6" : "#0b0c11");
     if (persist) {
       try { localStorage.setItem("theme", next); } catch (e) { /* storage blocked */ }
     }
@@ -439,73 +476,78 @@ class Portfolio extends React.Component {
     } else this.startTyper();
   };
 
+  // The hero's "currently building" word swaps through a blur every few
+  // seconds: one text node and one class per swap, no React renders.
   startTyper() {
     clearTimeout(this._typeT);
     const words = (this.props.data.profile && this.props.data.profile.typingWords) || [];
     if (!words.length) return;
-    if (this.reduced) { this.writeTyped(words[0]); return; }
-    if (document.hidden) return;
-
-    let idx = 0;
-    let len = 0;
-    let phase = "type";
-    const step = () => {
+    const node = this.typedRef.current;
+    if (node) node.classList.remove("is-out");
+    this.writeTyped(words[(this._typeIdx || 0) % words.length]);
+    if (this.reduced || document.hidden || words.length < 2) return;
+    const cycle = () => {
       if (this.dead) return;
-      const word = words[idx];
-      let delay = 70;
-      if (phase === "type") {
-        len++;
-        if (len >= word.length) { phase = "hold"; delay = 1700; }
-      } else if (phase === "hold") {
-        phase = "del";
-        delay = 35;
-      } else {
-        len--;
-        delay = 35;
-        if (len <= 0) { phase = "type"; idx = (idx + 1) % words.length; delay = 300; }
-      }
-      this.writeTyped(word.slice(0, Math.max(0, len)));
-      this._typeT = setTimeout(step, delay);
+      const el = this.typedRef.current;
+      if (!el) return;
+      el.classList.add("is-out");
+      this._typeT = setTimeout(() => {
+        if (this.dead) return;
+        this._typeIdx = ((this._typeIdx || 0) + 1) % words.length;
+        this.writeTyped(words[this._typeIdx]);
+        el.classList.remove("is-out");
+        this._typeT = setTimeout(cycle, 2800);
+      }, 420);
     };
-    step();
+    this._typeT = setTimeout(cycle, 2800);
   }
 
-  // The typewriter ticks every 35-70ms for as long as the page is open. Held
-  // in state that was a full re-render of all nine sections about twenty-five
-  // times a second, forever, competing with scrolling for the same frames.
-  // It is one text node; write it.
   writeTyped(text) {
     const el = this.typedRef.current;
     if (el) el.textContent = text;
   }
 
+  // Split-flap metrics. Every character of a value is its own cell. `p >= 1`
+  // writes the final values outright (reduced motion, hidden tab).
   writeMetrics(p) {
-    const metrics = this.props.data.metrics || [];
-    this.metricRefs.forEach((ref, i) => {
-      const el = ref && ref.current;
-      if (el && metrics[i]) el.textContent = this.fmtMetric(metrics[i].value, p);
+    if (p < 1) return;
+    this.metricRefs.forEach((ref) => {
+      const root = ref && ref.current;
+      if (!root) return;
+      root.querySelectorAll(".flap__c").forEach((cell) => { cell.textContent = cell.getAttribute("data-ch"); });
     });
   }
 
+  // Digits riffle through random numerals and settle left to right, each
+  // change played as a short flip; symbols (".", "+", "%", "K", "M") hold.
   countUp() {
     if (this.reduced) { this.writeMetrics(1); return; }
-    const t0 = performance.now() + 350;
-    const dur = 1400;
-    const tick = (now) => {
-      if (this.dead) return;
-      const p = Math.min(1, Math.max(0, (now - t0) / dur));
-      this.writeMetrics(1 - Math.pow(1 - p, 3));
-      if (p < 1) this.raf = requestAnimationFrame(tick);
-    };
-    this.raf = requestAnimationFrame(tick);
-  }
-
-  fmtMetric(value, p) {
-    const m = /^([\d.]+)(.*)$/.exec(value);
-    if (!m) return value;
-    const n = parseFloat(m[1]);
-    const dec = (m[1].split(".")[1] || "").length;
-    return (n * p).toFixed(dec) + m[2];
+    const DIGITS = "0123456789";
+    this.metricRefs.forEach((ref, mi) => {
+      const root = ref && ref.current;
+      if (!root) return;
+      root.querySelectorAll(".flap__c").forEach((cell, ci) => {
+        const final = cell.getAttribute("data-ch");
+        if (!/\d/.test(final)) return;
+        cell.textContent = "0";
+        const total = 6 + ci * 3 + mi * 2;
+        let n = 0;
+        const tick = () => {
+          if (this.dead) return;
+          n += 1;
+          const done = n >= total || this.reduced || document.hidden;
+          cell.textContent = done ? final : DIGITS[(Math.random() * 10) | 0];
+          if (cell.animate && !this.reduced) {
+            cell.animate(
+              [{ transform: "rotateX(75deg)", opacity: 0.35 }, { transform: "none", opacity: 1 }],
+              { duration: 130, easing: "cubic-bezier(.22, 1, .36, 1)" }
+            );
+          }
+          if (!done) this.timers.push(setTimeout(tick, 58));
+        };
+        this.timers.push(setTimeout(tick, 380 + mi * 140));
+      });
+    });
   }
 
   // ── FLIP expand / collapse ────────────────────────────────────────────────
@@ -725,7 +767,7 @@ class Portfolio extends React.Component {
       <div className="sec__head" data-reveal="1">
         <div>
           <p className="eyebrow">{num} — {eyebrow}</p>
-          <h2 className="sec__title">{title}</h2>
+          <h2 className="sec__title">{renderTitle(title)}</h2>
           {lead ? <p className="sec__lead">{lead}</p> : null}
         </div>
         <div className="scene" data-scene={scene} aria-hidden="true" />
@@ -752,7 +794,24 @@ class Portfolio extends React.Component {
 
     return (
       <React.Fragment>
+        <div className="grain" aria-hidden="true" />
         {this.renderNav(P)}
+
+        {/* Chapter rail: a quiet index of the seven sections with a progress
+            line, for wide screens. It mirrors the nav, so it stays out of the
+            accessibility tree and the tab order. */}
+        <div className="rail" aria-hidden="true">
+          <ol className="rail__list" ref={this.railRef}>
+            {this.sections.map(([id, label], i) => (
+              <li className="rail__item" key={id} data-active={s.active === id ? "1" : undefined}>
+                <a href={"#" + id} tabIndex={-1} onClick={this.go(id)}>
+                  <span className="rail__num">{"0" + (i + 1)}</span>
+                  <span>{RAIL_CODES[id] || label}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
 
         <main id="content" tabIndex="-1" inert={ov ? "" : undefined} aria-hidden={ov ? "true" : undefined}>
           {/* ── Home ───────────────────────────────────────────────────── */}
@@ -761,10 +820,9 @@ class Portfolio extends React.Component {
               <div data-reveal="1" data-in="1">
                 <p className="eyebrow">{P.eyebrow}</p>
                 <p className="hero__typed" role="status" aria-live="polite" aria-label={"Currently building " + P.typingWords.join(", ") + "."}>
-                  <span aria-hidden="true">Currently building <b ref={this.typedRef} /></span>
-                  <span className="caret" aria-hidden="true" />
+                  <span aria-hidden="true">Currently building <b className="swap" ref={this.typedRef} /></span>
                 </p>
-                <h1 className="hero__title">{keepHyphenated(P.headline)}</h1>
+                <h1 className="hero__title">{renderTitle(P.headline)}</h1>
                 <p className="hero__summary">{P.summary}</p>
                 <div className="btn-row hero__actions">
                   <a className="btn btn--primary" href="#experience" onClick={this.go("experience")}>View experience →</a>
@@ -774,7 +832,11 @@ class Portfolio extends React.Component {
                 <div className="hero__metrics">
                   {D.metrics.map((m, i) => (
                     <div key={m.label}>
-                      <div className="metric__v" role="img" aria-label={m.value}><span aria-hidden="true" ref={this.metricRefs[i] || (this.metricRefs[i] = React.createRef())}>{this.fmtMetric(m.value, 0)}</span></div>
+                      <div className="metric__v" role="img" aria-label={m.value}>
+                        <span className="flap" aria-hidden="true" ref={this.metricRefs[i] || (this.metricRefs[i] = React.createRef())}>
+                          {Array.from(m.value).map((ch, ci) => <span className="flap__c" data-ch={ch} key={ci}>{ch}</span>)}
+                        </span>
+                      </div>
                       <div className="metric__k">{m.label}</div>
                     </div>
                   ))}
@@ -791,6 +853,22 @@ class Portfolio extends React.Component {
                 </figure>
               </div>
             </div>
+            {/* Affiliations drift by once, under the hero: the institutions
+                behind the work, before the findings that came out of it. The
+                second copy only exists to make the loop seamless. */}
+            {D.affiliations && D.affiliations.length ? (
+              <div className="marquee" role="region" aria-label="Where I have worked and studied">
+                <div className="marquee__track">
+                  <ul className="marquee__set">
+                    {D.affiliations.map((a) => <li className="marquee__item" key={a}>{a}</li>)}
+                  </ul>
+                  <ul className="marquee__set" aria-hidden="true">
+                    {D.affiliations.map((a) => <li className="marquee__item" key={a}>{a}</li>)}
+                  </ul>
+                </div>
+              </div>
+            ) : null}
+
             {/* Signature findings: the hook layer. One result per domain, each
                 opening the full project record. Replaces the interests pill row,
                 which restated the eyebrow and the skills section. */}
@@ -823,7 +901,7 @@ class Portfolio extends React.Component {
           {/* ── Experience ─────────────────────────────────────────────── */}
           <section id="experience" className="sec">
             {this.renderHead("01", "Experience",
-              "From a volunteer registry to an NIH infant cohort.",
+              "From a volunteer registry to an *NIH infant cohort.*",
               "Seven roles, two countries, one job underneath: make data somebody has to trust worth trusting.",
               "helix")}
             <div id="exp-timeline" className="exp">
@@ -833,7 +911,11 @@ class Portfolio extends React.Component {
                 <div className="exp__row" data-reveal="1" key={r.org + r.role}>
                   <div className="exp__aside">
                     <span className={"exp__dot" + (r.current ? " exp__dot--current" : "")} aria-hidden="true" />
-                    <div className="exp__meta" data-hide-mobile="1">{r.dates}<br /><span className="exp__loc">{r.location}</span></div>
+                    <div className="exp__meta" data-hide-mobile="1">
+                      <span className="exp__year">{startYear(r.dates)}</span>
+                      <span>{r.dates}</span>
+                      <span className="exp__loc">{r.location}</span>
+                    </div>
                   </div>
                   <button
                     className="card card--exp"
@@ -879,6 +961,17 @@ class Portfolio extends React.Component {
                     </div>
                   ))}
                 </div>
+                {D.honors && D.honors.length ? (
+                  <ul className="seals" aria-label="Honours">
+                    {D.honors.map((h, i) => (
+                      <li className="seal" key={h.big + h.bottom} style={{ "--r": (i % 2 ? 5 : -6) + "deg" }}>
+                        <span className="seal__top">{h.top}</span>
+                        <span className="seal__big">{h.big}</span>
+                        <span className="seal__bottom">{h.bottom}</span>
+                      </li>
+                    ))}
+                  </ul>
+                ) : null}
               </div>
             ) : null}
           </section>
@@ -886,7 +979,7 @@ class Portfolio extends React.Component {
           {/* ── Projects ───────────────────────────────────────────────── */}
           <section id="projects" className="sec">
             {this.renderHead("02", "Selected work",
-              "Twenty projects, and what each one actually took.",
+              "Twenty projects, and what each one *actually took.*",
               "Six to open first. The full index, filterable by theme, sits underneath.",
               "lattice")}
             {/* Layer 1: six featured tiles — a count that divides evenly into
@@ -958,7 +1051,7 @@ class Portfolio extends React.Component {
           {/* ── Publications ───────────────────────────────────────────── */}
           <section id="publications" className="sec">
             {this.renderHead("03", "Research output",
-              "Two published papers, five more in the pipeline.",
+              "Two published papers, *five more* in the pipeline.",
               null,
               "stack")}
             <div className="pub-grid">
@@ -1026,7 +1119,7 @@ class Portfolio extends React.Component {
           {/* ── Skills ─────────────────────────────────────────────────── */}
           <section id="skills" className="sec">
             {this.renderHead("04", "Technical skills",
-              "Methods first. The stack is just how they ship.",
+              "Methods first. The stack is just how they *ship.*",
               "Scored by depth of real use, not familiarity.",
               "rings")}
             {/* The lead group spans the full row; the six behind it divide
@@ -1078,7 +1171,7 @@ class Portfolio extends React.Component {
           {/* ── Code ───────────────────────────────────────────────────── */}
           <section id="code" className="sec">
             {this.renderHead("05", "Code portfolio",
-              "Open code, from research pipelines to production tools.",
+              "Open code, from research pipelines to *production tools.*",
               null,
               "cubes")}
             <div className="gh-panels" data-reveal="1">
@@ -1189,7 +1282,7 @@ class Portfolio extends React.Component {
               old #teaching anchor so existing deep links still land. */}
           <section id="talks" className="sec">
             {this.renderHead("06", "Talks & teaching",
-              "Explaining the method, not just the result.",
+              "Explaining the *method,* not just the result.",
               null,
               "wave")}
             <div className="card-grid-340">
@@ -1225,7 +1318,7 @@ class Portfolio extends React.Component {
               <div className="contact__inner">
                 <p className="eyebrow">07 — Get in touch</p>
                 <h2 className="contact__title">
-                  Bring survey puzzles, ML tangles, geospatial detours, or just a well-aimed note.
+                  {renderTitle("Bring survey puzzles, ML tangles, geospatial detours, or just *a well-aimed note.*")}
                 </h2>
                 <div className="btn-row contact__actions">
                   <a className="btn btn--primary btn--lg" href={"mailto:" + P.email}>Email · {P.email}</a>
