@@ -906,11 +906,7 @@ function run(overlay, api, hooks) {
     if (overlay.parentNode) overlay.parentNode.removeChild(overlay);
     html.setAttribute("data-intro", "landed");
     try { localStorage.setItem("intro-seen", String(Date.now())); } catch (e) { /* storage blocked */ }
-    if (/[?&]intro=[01]/.test(location.search) && window.history && history.replaceState) {
-      const query = location.search.replace(/([?&])intro=[01](&|$)/, "$1").replace(/[?&]$/, "");
-      history.replaceState(history.state, "", location.pathname + query + location.hash);
-    }
-    api.finish();
+    api.finish(); // also drops ?intro= from the URL
     // The hero's arrival transitions are keyed to "landed"; drop the flag
     // once they have played out.
     setTimeout(() => {

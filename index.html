@@ -68,6 +68,12 @@ layout: none
       api.finish = function () {
         api.reveal();
         if (meta) meta.content = html.getAttribute("data-theme") === "light" ? "#f3efe6" : "#0b0c11";
+        // ?intro=1 / ?intro=0 have done their job: keep them out of reloads
+        // and copied links, whichever way the sequence ended.
+        if (/[?&]intro=[01]/.test(location.search) && window.history && history.replaceState) {
+          var query = location.search.replace(/([?&])intro=[01](&|$)/, "$1").replace(/[?&]$/, "");
+          history.replaceState(history.state, "", location.pathname + query + location.hash);
+        }
         finished();
       };
       api.abort = function () {};
